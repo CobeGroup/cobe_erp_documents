@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 410" width="960" height="410" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Chọn phiếu nào: Công tác ngoài hay Chấm công bù</title>
+  <desc>Hai hàng. Hàng trên: hôm nay hoặc ngày tới làm việc ngoài văn phòng, tạo phiếu Công tác ngoài, chấm công vào và ra tại nơi làm việc, công tính theo giờ quẹt thật khi phiếu được duyệt. Từ bước chấm công có nhánh nét đứt: quên chấm vào hoặc ra thì gửi thêm đơn Chấm công bù. Hàng dưới: hôm nay hoặc ngày đã qua quên chấm công, gửi đơn Chấm công bù, trưởng bộ phận rồi HR duyệt, ngày đó có mặt đủ giờ ca. Dải cuối: chưa duyệt xong mà không cần nữa thì bấm Thu hồi.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      a rect { cursor: pointer; }
+      a:hover rect { stroke-width: 3; }
+      .t1 { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .t2 { font-size: 13px; fill: #334155; }
+      .t3 { font-size: 11.5px; fill: #64748b; }
+      .lab { font-size: 12.5px; font-weight: 700; letter-spacing: .3px; }
+      .note { font-size: 12px; fill: #475569; font-style: italic; }
+    </style>
+  </defs>
+  <rect width="960" height="410" fill="#ffffff"/>
+  <text x="15" y="30" class="lab" fill="#5b21b6">LÀM VIỆC Ở NGOÀI VĂN PHÒNG</text>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#cong-tac-ngoai" href="../../../Guide-NhanVien-ChamCongNgoai.html#cong-tac-ngoai" target="_top">
+    <rect x="15" y="42" width="210" height="88" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="120.0" y="71.0" text-anchor="middle" class="t1">Hôm nay hoặc ngày tới</text>
+    <text x="120.0" y="90.0" text-anchor="middle" class="t2">làm việc ngoài văn phòng</text>
+    <text x="120.0" y="109.0" text-anchor="middle" class="t3">đi tỉnh · gặp khách · hiện trường</text>
+  </a>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#tao-phieu-cong-tac-ngoai" href="../../../Guide-NhanVien-ChamCongNgoai.html#tao-phieu-cong-tac-ngoai" target="_top">
+    <rect x="255" y="42" width="210" height="88" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="360.0" y="71.0" text-anchor="middle" class="t1">Tạo phiếu Công tác ngoài</text>
+    <text x="360.0" y="90.0" text-anchor="middle" class="t2">tab Công tác ngoài</text>
+    <text x="360.0" y="109.0" text-anchor="middle" class="t3">Off-site Work · không hạn mức</text>
+  </a>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#cong-tinh-the-nao" href="../../../Guide-NhanVien-ChamCongNgoai.html#cong-tinh-the-nao" target="_top">
+    <rect x="495" y="42" width="210" height="88" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="600.0" y="71.0" text-anchor="middle" class="t1">Chấm công vào và ra</text>
+    <text x="600.0" y="90.0" text-anchor="middle" class="t2">tại nơi làm việc</text>
+    <text x="600.0" y="109.0" text-anchor="middle" class="t3">được ngay, kể cả khi chờ duyệt</text>
+  </a>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#cong-tinh-the-nao" href="../../../Guide-NhanVien-ChamCongNgoai.html#cong-tinh-the-nao" target="_top">
+    <rect x="735" y="42" width="210" height="88" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="840.0" y="71.0" text-anchor="middle" class="t1">Công theo giờ quẹt thật</text>
+    <text x="840.0" y="90.0" text-anchor="middle" class="t2">khi phiếu được duyệt</text>
+    <text x="840.0" y="109.0" text-anchor="middle" class="t3">thiếu một đầu = 0 giờ = vắng</text>
+  </a>
+  <line x1="227" y1="86.0" x2="251" y2="86.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="467" y1="86.0" x2="491" y2="86.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="707" y1="86.0" x2="731" y2="86.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="15" y="216" class="lab" fill="#1e40af">QUÊN CHẤM CÔNG</text>
+  <path d="M600.0,132 L600.0,160 L360.0,160 L360.0,224" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="374.0" y="184" class="note">Quên chấm vào hoặc ra? Gửi thêm Chấm công bù cho ngày đó</text>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#cham-cong-bu" href="../../../Guide-NhanVien-ChamCongNgoai.html#cham-cong-bu" target="_top">
+    <rect x="15" y="228" width="210" height="88" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="120.0" y="257.0" text-anchor="middle" class="t1">Hôm nay hoặc ngày đã qua</text>
+    <text x="120.0" y="276.0" text-anchor="middle" class="t2">quên chấm công vào / ra</text>
+    <text x="120.0" y="295.0" text-anchor="middle" class="t3">hết pin · mất sóng · quên</text>
+  </a>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#cham-cong-bu" href="../../../Guide-NhanVien-ChamCongNgoai.html#cham-cong-bu" target="_top">
+    <rect x="255" y="228" width="210" height="88" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="360.0" y="257.0" text-anchor="middle" class="t1">Gửi đơn Chấm công bù</text>
+    <text x="360.0" y="276.0" text-anchor="middle" class="t2">tab Đơn bù hoặc Bảng công</text>
+    <text x="360.0" y="295.0" text-anchor="middle" class="t3">On Duty · hạn mức tháng · hạn nộp</text>
+  </a>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#nguoi-duyet" href="../../../Guide-NhanVien-ChamCongNgoai.html#nguoi-duyet" target="_top">
+    <rect x="495" y="228" width="210" height="88" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="600.0" y="257.0" text-anchor="middle" class="t1">Trưởng bộ phận duyệt</text>
+    <text x="600.0" y="276.0" text-anchor="middle" class="t2">rồi HR duyệt</text>
+    <text x="600.0" y="295.0" text-anchor="middle" class="t3">duyệt 2 cấp</text>
+  </a>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#trang-thai" href="../../../Guide-NhanVien-ChamCongNgoai.html#trang-thai" target="_top">
+    <rect x="735" y="228" width="210" height="88" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="840.0" y="257.0" text-anchor="middle" class="t1">Có mặt, đủ giờ ca</text>
+    <text x="840.0" y="276.0" text-anchor="middle" class="t2">cho ngày đó</text>
+    <text x="840.0" y="295.0" text-anchor="middle" class="t3">Attendance · Present</text>
+  </a>
+  <line x1="227" y1="272.0" x2="251" y2="272.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="467" y1="272.0" x2="491" y2="272.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="707" y1="272.0" x2="731" y2="272.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <a xlink:href="../../../Guide-NhanVien-ChamCongNgoai.html#thu-hoi" href="../../../Guide-NhanVien-ChamCongNgoai.html#thu-hoi" target="_top">
+    <rect x="15" y="340" width="930" height="54" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <text x="480.0" y="361.5" text-anchor="middle" class="t1">Chưa duyệt xong mà không cần nữa?  Mở phiếu / đơn → bấm Thu hồi</text>
+    <text x="480.0" y="380.5" text-anchor="middle" class="t3">Phiếu không bị xoá: chuyển sang nhóm Đã hủy với nhãn Đã thu hồi, hết hiệu lực như phiếu bị từ chối</text>
+  </a>
+</svg>

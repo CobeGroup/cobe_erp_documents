@@ -32,16 +32,21 @@ nav_order: 5
 
 > 💡 **Chuyển duyệt (forward):** ca khó / đi vắng → mở đơn bấm **Chuyển duyệt** chọn người khác cùng quyền. Khi đơn lên cấp HR, thông tin forward được reset. Xem [Phê duyệt](HD-TruongBoPhan.html).
 
-## 2. WFH / Chấm công bù (Attendance Request)
+## 2. WFH / Chấm công bù / Công tác ngoài (Attendance Request)
 
-WFH và "chấm công bù / On Duty" đều là **Attendance Request** (1 doctype). Trên app, loại đơn này
-về **Shift Request Approver** (tách khỏi Leave Approver — xem
-[Cấp phép & gán người duyệt → B2](Desk-HR-CapPhep.html)); HR luôn duyệt thay được trên Desk như dưới.
+WFH, "chấm công bù" (*On Duty*) và "công tác ngoài" (*Off-site Work*) đều là **Attendance Request**
+(1 doctype). Trên app, loại đơn này về **Shift Request Approver** (tách khỏi Leave Approver — xem
+[Cấp phép & gán người duyệt → B2](Desk-HR-CapPhep.html)) rồi lên HR (đang duyệt 2 cấp); HR luôn duyệt
+thay được trên Desk như dưới.
 
-1. `/app/attendance-request` → mở đơn chờ duyệt (`reason = Work From Home` hoặc On Duty).
+1. `/app/attendance-request` → mở đơn chờ duyệt (lọc **Reason** để tách từng loại). Đơn mang nhãn
+   **Từ chối** / **Đã thu hồi** là bản ghi lịch sử, bị khoá.
 2. Kiểm ngày + lý do (WFH có thêm **địa điểm làm việc**).
-3. **Submit** đơn → HRMS **tự tạo Attendance** cho ngày đó (status **Work From Home** / Present / Half Day).
-4. Từ chối → Cancel / để Draft.
+3. **Submit** đơn → Chấm công bù / WFH: HRMS **tự tạo Attendance** cho ngày đó (status Present / Half
+   Day / **Work From Home**). Công tác ngoài: **không** tạo Attendance — lần chấm công ở ngoài của nhân
+   viên được tính, công theo giờ thật.
+4. Từ chối → trên app (giữ đơn, bắt buộc lý do, nhân viên được báo). Xoá đơn nháp trên Desk thì không
+   có lý do và không báo ai. Chi tiết: [Duyệt chấm công bù & công tác ngoài](Duyet-Cham-Cong-Bu.html).
 
 ![Attendance Request — Reason "Work From Home" + ngày + địa điểm](images/desk/hr-attendance-request-new.png)
 

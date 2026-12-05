@@ -25,7 +25,7 @@ nav_order: 1
 3. **User ID** — gắn **đúng 1 tài khoản login** của người này. → Tài khoản (User) này phải **do Quản trị tạo trước** + gán role; xem **[Tạo User & phân quyền](Desk-Admin-User.html)**. Chưa có thì báo Quản trị tạo rồi mới link.
 4. **Department** — chọn phòng (quyết định người duyệt mặc định).
 5. (Tuỳ chọn) **Leave Approver** — chỉ đặt khi cần **đè** người duyệt nghỉ phép của phòng.
-6. (Tuỳ chọn) **Shift Request Approver** — người duyệt **chấm công bù / công tác** riêng cho NV này
+6. (Tuỳ chọn) **Shift Request Approver** — người duyệt **chấm công bù / công tác ngoài** riêng cho NV này
    (cộng thêm vào danh sách của phòng, không phải override). Tách khỏi Leave Approver — xem
    [Cấp phép & gán người duyệt → B2](Desk-HR-CapPhep.html#shift-request-approver).
 7. **Confirmation Date** (tab **Joining**) — ngày hết thử việc. Từ ngày này nhân viên có Phép Năm và được cộng bù các tháng thử việc; để trống

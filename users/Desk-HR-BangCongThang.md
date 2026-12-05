@@ -316,7 +316,8 @@ Mỗi ô (giao của **nhân viên × ngày**) hiển thị **một mã**:
 
 | Việc nhân viên làm | Trạng thái Attendance | Ô trên bảng |
 |---|---|---|
-| **Đề xuất chấm công bù / Công tác** được duyệt | Present | **P** (đơn cấp công đủ ca). Đơn nộp **trước cho ngày tới** chỉ giữ được ô này nếu ngày đó **có chấm công ít nhất một lần** (đơn cho hôm nay hoặc ngày đã qua thì không cần — từ 03/11/2026) |
+| **Đơn Chấm công bù** được duyệt | Present | **P** (đơn cấp công đủ ca) |
+| **Phiếu Công tác ngoài** được duyệt | Theo giờ chấm thật | Như ngày thường: **P** / **HD** theo giờ vào–ra; thiếu lần chấm vào hoặc ra → vắng (phiếu không cấp công) |
 | **Check-in ngoài VP** hợp lệ (KTV/Sales whitelist, hoặc ngày có đơn duyệt) | Present | **P** (ô giờ cho biết đủ/thiếu) |
 | **Đề xuất WFH** được duyệt | Work From Home | **WFH** |
 | **Nghỉ bù** (Leave Application loại "Nghỉ bù") được duyệt | On Leave | **NB** |

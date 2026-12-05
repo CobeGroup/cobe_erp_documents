@@ -6,14 +6,16 @@ set -euo pipefail
 WORK=${1:?usage: build_video_ktv.sh <workdir> [outfile]}
 ROOT=/home/Volumes/ws/thegioidiengiai.com/dev/erps/v3/cobe.cc
 OUTFILE=${2:-$ROOT/help/cobe_erp_documents/users/images/guide/ktv/cham-cong-ktv.mp4}
-EDGE=$ROOT/env/bin/edge-tts
+# edge-tts trong env bench (7.2.8) bị Microsoft trả 403 từ 12/2026 — trỏ EDGE tới bản mới hơn nếu cần
+# (vd wrapper gọi `uvx --from edge-tts edge-tts "$@"`).
+EDGE=${EDGE:-$ROOT/env/bin/edge-tts}
 VOICE=vi-VN-HoaiMyNeural
 
 NARR1="Xin chào! Đây là hướng dẫn chấm công cho kỹ thuật viên hiện trường. Ngày làm việc bình thường, buổi sáng bạn ghé văn phòng, bấm Chấm công Vào và xác nhận vị trí — vậy là xong."
 NARR2="Buổi chiều, làm xong ở nhà khách, bạn check-out ngay tại chỗ. Hệ thống không kiểm tra vị trí ở chiều ra cho kỹ thuật viên, nên không cần quay về văn phòng. Công ngày này tính theo giờ thật."
-NARR3="Lưu ý: chiều vào vẫn phải đúng văn phòng. Nếu đứng ở hiện trường mà bấm chấm công vào, ứng dụng sẽ báo ngoài vùng văn phòng và không ghi nhận."
-NARR4="Ngày đi thẳng hiện trường không ghé văn phòng, hãy tạo đề xuất trước. Vào Bảng công, bấm nút Đề xuất, ghi rõ lý do rồi gửi. Có đơn rồi, dù chưa được duyệt, bạn đã chấm công ngoài văn phòng được ngay."
-NARR5="Khi quản lý duyệt, ngày đó tự tính công Có mặt theo ca chuẩn. Còn nếu đơn bị từ chối, ngày đó sẽ bị vắng — nên nhắn quản lý duyệt sớm nhé. Chúc bạn thao tác thuận lợi!"
+NARR3="Lưu ý: chiều vào vẫn phải đúng văn phòng. Nếu đứng ở hiện trường mà bấm chấm công vào, ứng dụng báo ngoài vùng văn phòng, không ghi nhận, và mời bạn tạo phiếu Công tác ngoài."
+NARR4="Ngày đi thẳng hiện trường không ghé văn phòng, hãy tạo phiếu Công tác ngoài trước. Mở tab Công tác ngoài, bấm Tạo phiếu, chọn ngày, ghi rõ công việc rồi gửi. Có phiếu rồi, dù chưa được duyệt, bạn chấm công vào và ra ở hiện trường được ngay."
+NARR5="Phiếu này chỉ cho phép chấm công ở ngoài, không tự cấp công. Khi phiếu được duyệt, ngày đó tính công theo giờ vào và giờ ra thật. Lỡ quên chấm vào hoặc ra thì gửi thêm đơn Chấm công bù cho ngày đó. Chúc bạn thao tác thuận lợi!"
 
 cd "$WORK"
 mkdir -p "$(dirname "$OUTFILE")"

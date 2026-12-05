@@ -6,7 +6,8 @@
 const { chromium } = require('/home/Volumes/ws/thegioidiengiai.com/dev/erps/v3/cobe.cc/apps/wiki/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = '/home/Volumes/ws/thegioidiengiai.com/dev/erps/v3/cobe.cc';
-const PUBLIC = ROOT + '/apps/hr_for_cobegroup/hr_for_cobegroup/public';
+// PWA_PUBLIC=<thư mục public> để quay từ một bản PWA khác (vd bản đúng commit).
+const PUBLIC = process.env.PWA_PUBLIC || ROOT + '/apps/hr_for_cobegroup/hr_for_cobegroup/public';
 const OUT = process.argv[2] || '/tmp/video_ktv';
 fs.mkdirSync(OUT, { recursive: true });
 const indexHtml = fs.readFileSync(PUBLIC + '/attendance-pwa/index.html', 'utf8');
@@ -54,33 +55,41 @@ const segments = [
   { name:'seg3', tab:'checkin', geo:FIELD, clock:'2026-07-01T07:45:00',
     state: { next:'IN', rows:[] },
     checkin(){ return { success:false, error_code:'OUT_OF_RANGE',
-      message:'Ngoài vùng văn phòng (cách 15.234m). Đi công tác/làm ngoài? Hãy tạo Đề xuất chấm công bù.' }; },
+      message:'Bạn đang ở ngoài vùng văn phòng (cách 15234m)' }; },
     actions: async (page) => {
       await page.waitForTimeout(2500);
       await page.getByText('Chấm công (Vào)').click();
       await page.waitForSelector('.ant-modal', { timeout:8000 });
       await page.waitForTimeout(3000);
       await page.getByRole('button', { name:'Check-in', exact:true }).click();
-      await page.waitForTimeout(4000);                                  // toast lỗi đỏ
+      await page.waitForTimeout(4500);                                  // hộp "Ngoài vùng văn phòng" mời tạo phiếu
     } },
-  { name:'seg4', tab:'attendance', geo:FIELD, clock:'2026-06-30T20:00:00',
-    state: { next:'IN', rows:[], recs:[REC('2026-06-30',8.2,'08:01:00','17:15:00'), REC('2026-06-27',8.0,'07:58:00','17:05:00')], reqs:[] },
+  // Ngày đi thẳng hiện trường: tab Công tác ngoài → Tạo phiếu (phiếu chỉ mở quyền chấm công ngoài VP)
+  { name:'seg4', tab:'offsite', geo:FIELD, clock:'2026-06-30T20:00:00',
+    state: { next:'IN', rows:[], recs:[], reqs:[] },
     checkin(){ return { success:false }; },
-    create(st){ st.reqs=[{ name:'HR-ATT-2026-00035', from_date:'2026-07-01', to_date:'2026-07-01', reason:'On Duty',
-      explanation:'Đi thẳng công trình Long An từ sáng — không ghé VP', work_location_label:'', half_day:0, status:'Pending' }];
-      return { success:true, name:'HR-ATT-2026-00035' }; },
+    create(st){ st.reqs=[{ name:'HR-ARQ-26-06-00035', from_date:'2026-07-01', to_date:'2026-07-01', reason:'Off-site Work',
+      explanation:'Đi thẳng công trình Long An từ sáng, không ghé VP', work_location_label:'', half_day:0, status:'Pending', trail:[] }];
+      return { success:true, name:'HR-ARQ-26-06-00035', reason:'Off-site Work' }; },
     actions: async (page) => {
       await page.waitForTimeout(2500);
-      await page.getByText('Đề xuất', { exact:true }).first().click(); // FAB
+      await page.locator('button, div', { hasText:/^Tạo phiếu$/ }).last().click(); // FAB
       await page.waitForSelector('.ant-modal', { timeout:8000 });
-      await page.waitForTimeout(2000);
-      await page.fill('.ant-modal textarea', 'Đi thẳng công trình Long An từ sáng — không ghé VP');
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(3000);                                  // đọc khung cảnh báo
+      // Phiếu cho NGÀY MAI: chọn 01/07 trên lịch (bấm 2 lần = từ/đến cùng ngày)
+      await page.locator('.ant-modal .ant-picker').click();
+      await page.waitForTimeout(800);
+      const cell = page.locator('.ant-picker-dropdown td[title="2026-07-01"]').first();
+      await cell.dispatchEvent('click'); await page.waitForTimeout(300); await cell.dispatchEvent('click');
+      await page.waitForTimeout(800);
+      await page.fill('.ant-modal textarea', 'Đi thẳng công trình Long An từ sáng, không ghé VP');
+      await page.waitForTimeout(1500);
       await page.getByRole('button', { name:'Gửi đề xuất' }).click();
-      await page.waitForTimeout(4000);                                  // toast + dòng Chờ duyệt
+      await page.waitForTimeout(4500);                                  // toast + phiếu Chờ duyệt
     } },
+  // Hôm sau: phiếu đã duyệt, ngày 01/07 tính công theo GIỜ QUẸT THẬT ở hiện trường
   { name:'seg5', tab:'attendance', geo:FIELD, clock:'2026-07-02T09:00:00',
-    state: { next:'IN', rows:[], recs:[REC('2026-07-01',8.0,'08:00:00','17:30:00'), REC('2026-06-30',8.2,'08:01:00','17:15:00'), REC('2026-06-27',8.0,'07:58:00','17:05:00')], reqs:[] },
+    state: { next:'IN', rows:[], recs:[REC('2026-07-01',7.8,'07:52:00','17:20:00'), REC('2026-06-30',8.2,'08:01:00','17:15:00'), REC('2026-06-27',8.0,'07:58:00','17:05:00')], reqs:[] },
     checkin(){ return { success:false }; },
     actions: async (page) => {
       await page.waitForTimeout(3500);

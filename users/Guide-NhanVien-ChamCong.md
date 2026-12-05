@@ -120,7 +120,7 @@ Ví dụ báo lỗi khi đứng **ngoài vùng văn phòng**:
 | Hiện tượng | Cách xử |
 |---|---|
 | "Thiết bị chưa đăng ký" | Chờ HR duyệt, hoặc báo HR nếu đã lâu |
-| "Ngoài vùng văn phòng (cách Nm)" | Đứng trong khu vực VP rồi chấm lại; làm ngoài → cần đơn WFH/On Duty đã duyệt |
+| "Ngoài vùng văn phòng (cách Nm)" | Đứng trong khu vực VP rồi chấm lại; làm ngoài → tạo **phiếu Công tác ngoài** cho hôm nay (bấm **Tạo đề xuất** trên hộp thoại báo lỗi) rồi chấm lại — xem [Phiếu Công tác ngoài](Guide-NhanVien-ChamCongNgoai.html#cong-tac-ngoai) |
 | **"Đã quá giờ cho phép check-in (HH:MM)"** | Công ty có đặt **mốc giờ chặn quẹt vào**. Hôm nay bạn có đi làm thật → nộp đơn **Chấm công bù** để quản lý duyệt. Xem [Đề xuất chấm công bù](Guide-NhanVien-ChamCongNgoai.html) |
 | Không bấm được nút | Kiểm mạng + bật quyền **Vị trí** cho trình duyệt |
 | Đổi điện thoại | Đăng ký máy mới + báo HR duyệt lại |

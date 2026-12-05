@@ -1,47 +1,59 @@
 ---
-title: Attendance Request (Xin chấm công bù / On Duty)
+title: Attendance Request (Chấm công bù · Công tác ngoài · WFH)
 layout: default
 grand_parent: Tài liệu kỹ thuật
 parent: Chấm công & HR (kỹ thuật)
 nav_order: 7
 ---
 
-# Attendance Request — Xin chấm công bù (On Duty)
+# Attendance Request — Chấm công bù, Công tác ngoài, WFH
 
-> Doctype HRMS chuẩn. Nhân viên tạo đơn **"Chấm công bù"** qua form **"Đề xuất"** (chọn loại: Chấm công bù / WFH). Form mở từ **3 lối** — cùng component `AttendanceRequestModal`: (1) FAB **"Đề xuất"** trong tab **"Bảng công"**; (2) link **"Đi công tác / làm ngoài? Đề xuất chấm công bù"** dưới nút chấm công ở tab **"Chấm công"**; (3) hộp thoại **"Ngoài vùng văn phòng"** khi check-in bị chặn `OUT_OF_RANGE` (nút **"Tạo đề xuất"**). Người duyệt chấm công duyệt qua tab **"Cần duyệt"** (api.approval.act → submit Attendance Request → HRMS tự tạo Attendance) — **1 bước** theo cấu hình hiện tại; bật được **duyệt 2 cấp** (trưởng bộ phận → HR) ở HR Approval Inbox Settings. Tài liệu này giải thích cách dùng + working_hours được tính ra sao sau khi approve.
+> Doctype HRMS chuẩn, ba giá trị `reason` (option thứ ba thêm bằng Property Setter
+> `Attendance Request-reason-options`, fixture của `hr_for_cobegroup`):
+>
+> | `reason` | Nhãn trên app | Việc của phiếu | Duyệt xong |
+> |---|---|---|---|
+> | `On Duty` | **Chấm công bù** | Khai bù hôm nay / ngày đã qua bị quên chấm công | HRMS tạo `Attendance` **Present** (half_day → Half Day) |
+> | `Off-site Work` | **Công tác ngoài** | Giấy phép chấm công ngoài văn phòng cho hôm nay / ngày tới | **Không** tạo `Attendance` — auto attendance dựng công từ log thật |
+> | `Work From Home` | **Làm việc tại nhà** | WFH | HRMS tạo `Attendance` **Work From Home** |
+>
+> Tách `Off-site Work` khỏi `On Duty` từ đợt 12/2026: trước đó hai việc dùng chung `On Duty`, hệ thống
+> đoán loại theo ngày nộp so với ngày xin, nên phiếu đi tỉnh nộp sáng cùng ngày được đủ công dù không
+> chấm công lần nào. Hằng số + nhãn ở `attendance/request_reasons.py`.
+>
+> Form trên PWA (component `AttendanceRequestModal`) mở từ: FAB **"Đề xuất"** tab **Bảng công** / tab
+> **Đơn bù** (Chấm công bù, WFH); FAB **"Tạo phiếu"** tab **Công tác ngoài**, link **"Đi công tác / làm
+> ngoài? Tạo phiếu Công tác ngoài"** dưới nút chấm công, hộp thoại **"Ngoài vùng văn phòng"** khi check-in
+> bị chặn `OUT_OF_RANGE` (chỉ loại Công tác ngoài). Duyệt qua tab **"Cần duyệt"** (`api.approval.act`) —
+> **2 cấp** theo cấu hình hiện tại (trưởng bộ phận → HR), chuyển về 1 bước được ở HR Approval Inbox
+> Settings. Nhân viên **tự thu hồi** được phiếu chưa duyệt xong (§2). Tài liệu này giải thích cách dùng +
+> working_hours được tính ra sao sau khi approve.
 >
 > **WFH cũng nằm trong form Đề xuất này**: khi feature flag `enable_wfh_mode` (HR Policy)
 > được BẬT, mục **"Loại đề xuất"** có thêm lựa chọn **"Làm việc tại nhà (WFH)"** (chọn xong
-> nhập thêm địa điểm làm việc). Không còn trang "Đăng ký WFH" riêng. Tắt flag → form chỉ có
-> "Chấm công bù / Công tác". Chi tiết flow WFH: xem [Làm việc từ xa (WFH)](HR-WFH-Approval.html).
+> nhập thêm địa điểm làm việc). Không còn trang "Đăng ký WFH" riêng. Tắt flag → form ở tab Đơn bù chỉ
+> có "Chấm công bù". Chi tiết flow WFH: xem [Làm việc từ xa (WFH)](HR-WFH-Approval.html).
 
 ---
 
 ## Sơ đồ quy trình đề xuất
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'fontSize':'16px'},'flowchart':{'nodeSpacing':50,'rankSpacing':55}}}%%
-flowchart TD
-  classDef process fill:#e6f4ff,stroke:#299dd8,stroke-width:1.5px,color:#0b4a6f;
-  classDef decision fill:#fff7e6,stroke:#fa8c16,stroke-width:1.5px,color:#873800;
-  classDef good fill:#f6ffed,stroke:#54ab78,stroke-width:1.5px,color:#135200;
-  classDef bad fill:#fff1f0,stroke:#ff4d4f,stroke-width:1.5px,color:#a8071a;
+```
+Chấm công bù (On Duty) — hôm nay / ngày đã qua
+  Tab Đơn bù / Bảng công → Đề xuất → Attendance Request (docstatus 0, Pending Manager)
+    → trưởng bộ phận duyệt (Manager Approved) → HR duyệt (submit)
+    → HRMS tạo Attendance Present / Half Day
 
-  A["Mở form Đề xuất<br/>(Bảng công FAB / Chấm công link / lỗi Ngoài vùng)"] --> B["Chọn loại: Chấm công bù / WFH"]
-  B --> C["Chọn ngày + lý do (WFH: thêm địa điểm)"]
-  C --> D["Gửi → Attendance Request (chờ duyệt)"]
-  D --> E{"Người duyệt chấm công duyệt? (tab Cần duyệt)"}
-  E -- "Từ chối" --> X["Đơn bị xoá · NV nhận lý do"]
-  E -- "Duyệt — 1 bước" --> F["Submit Attendance Request"]
-  E -- "Duyệt — khi bật 2 cấp" --> E2{"HR duyệt? (tab Cần duyệt / Desk)"}
-  E2 -- "Từ chối" --> X
-  E2 -- "Duyệt" --> F
-  F --> G["HRMS tự tạo Attendance: Present / WFH / Half Day"]
+Công tác ngoài (Off-site Work) — hôm nay / ngày tới
+  Tab Công tác ngoài → Tạo phiếu → Attendance Request (docstatus 0)
+    → NGAY LẬP TỨC: cổng chấm công ngoài văn phòng mở cho các ngày của phiếu
+    → trưởng bộ phận duyệt → HR duyệt (submit) → KHÔNG tạo Attendance
+    → eligibility mở cờ log Remote-PWA → auto attendance dựng công từ giờ vào/ra thật
 
-  class A,B,C,D,F process
-  class E,E2 decision
-  class G good
-  class X bad
+Ở bước nào chưa xong:
+  Từ chối   → giữ nháp, custom_approval_state = Rejected
+  NV thu hồi → giữ nháp, custom_approval_state = Withdrawn
+  (cả hai: hết hiệu lực, thu hồi công dựng từ log theo phiếu, trả hạn mức)
 ```
 
 ---
@@ -58,15 +70,42 @@ flowchart TD
 
 ## 1. Khi nào dùng
 
-Attendance Request (đơn "Chấm công bù") dùng cho các tình huống NV **không có / thiếu Employee Checkin log** nhưng cần Attendance hợp lệ:
+| Case | `reason` | Ngày được chọn |
+|---|---|---|
+| NV quên check-in/out (hôm nay hoặc ngày đã qua) | `On Duty` + ghi `explanation` | Hôm nay trở về trước |
+| NV bù chấm công vì sự cố hệ thống | `On Duty` + `explanation` | Hôm nay trở về trước |
+| NV đi gặp khách / công tác / đi thẳng hiện trường | `Off-site Work` | Hôm nay trở đi |
+| NV đi công tác có phiếu nhưng quên chấm ra | `Off-site Work` (đã có) **+** `On Duty` cho cùng ngày | Hai phiếu chồng ngày được |
+| Làm việc tại nhà | `Work From Home` | — |
 
-| Case | reason field |
-|---|---|
-| NV quên check-in/out | `On Duty` (mặc định) + ghi `explanation` |
-| NV đi gặp khách hàng / công tác cả ngày | `On Duty` |
-| NV bù chấm công vì sự cố hệ thống | `On Duty` + `explanation` |
+**Luật ngày theo loại** (`onduty_hooks._validate_reason_dates`, chạy ở `validate` khi tạo mới hoặc đổi
+`from_date` / `to_date` / `reason`; amend giữ nguyên ngày và loại thì bỏ qua): `On Duty` mà `to_date` sau
+hôm nay → chặn *"Sai loại phiếu"*; `Off-site Work` mà `from_date` trước hôm nay → chặn, trừ khi HR lập thay
+người khác (`utils/hr_exemption.exempt_for` — dùng khi phiếu gốc bị từ chối / huỷ nhầm sau khi nhân viên
+đã chấm công theo nó). `api.attendance_request.create_attendance_request` tự đổi `On Duty` có `from_date`
+sau hôm nay thành `Off-site Work` — bundle PWA cũ (cache cứng) chỉ biết một loại và gửi `On Duty` cho cả
+phiếu nộp trước. Phiếu `Off-site Work`: `half_day` luôn 0, **không** tính hạn mức tháng
+(`COUNTED_REASONS` = On Duty, WFH), không chịu hạn nộp (không lùi ngày được).
 
-> ⚠️ **NGÀY CHỌN quyết định đơn làm gì** (từ 18/09/2026, sửa 03/11/2026). Ngày trong đơn **sau ngày
+**Trùng ngày** (`CobeAttendanceRequest.validate_request_overlap`): `Off-site Work` chỉ trùng với
+`Off-site Work`; `On Duty` / `Work From Home` chỉ trùng với nhau. Hai nhóm chồng ngày được — đi công tác có
+phiếu, tối quên chấm ra thì khai bù cho chính ngày đó mà không phải huỷ phiếu đã dùng để chấm vào.
+
+**Cổng chấm công ngoài văn phòng** (`api.attendance._remote_request_today`): phiếu bất kỳ loại nào trong
+`REMOTE_GATE_REASONS` (Off-site Work, On Duty, WFH) phủ hôm nay, `docstatus < 2`, không ở trạng thái chết
+(`request_states.DEAD_STATES`). `On Duty` cho hôm nay vẫn mở cổng: nó đằng nào cũng cấp công khi duyệt,
+còn đóng lại thì bundle cũ hết đường chấm ngoài.
+
+**Công của ngày có phiếu `Off-site Work`**: `CobeAttendanceRequest.on_submit` bỏ qua
+`create_attendance_records` của HRMS; `onduty_hooks.on_submit` chỉ chạy `reconcile_range` (luật ngày
+`eligibility.desired_skip` coi mọi `Attendance Request` docstatus 1 là căn cứ → log Remote-PWA của ngày đó
+mở cờ) rồi dừng — không `require_checkin`, không tính lại giờ. Auto attendance dựng công theo ngưỡng ca:
+thiếu một đầu = 0 giờ, dưới ngưỡng vắng → Absent (ca chưa đặt ngưỡng vắng thì rơi xuống Half Day / Present
+theo ngưỡng còn lại). Khai bù sau đó: HRMS `create_or_update_attendance` đè bản Absent thành Present, giờ
+ca chuẩn (`recompute_hours_from_checkins` giữ giờ ca khi thiếu log OUT).
+
+> 🗄️ **Luật cũ, chỉ còn áp cho đơn `On Duty` nộp trước cho ngày tới trước đợt 12/2026** (đơn mới không
+> tạo được kiểu đó nữa). **NGÀY CHỌN quyết định đơn làm gì** (từ 18/09/2026, sửa 03/11/2026). Ngày trong đơn **sau ngày
 > nộp** (`attendance_date > DATE(creation)`) là ngày **giấy phép chấm công ngoài văn phòng**: đơn tắt
 > kiểm tra vị trí cho ngày đó, và ngày đó **chỉ có công khi nhân viên chấm công ít nhất một lần**.
 > Ngày **bằng hoặc trước ngày nộp** (đơn cho hôm nay, đơn khai bù) thì duyệt là có công — từ 18/09 tới
@@ -85,10 +124,10 @@ Attendance Request (đơn "Chấm công bù") dùng cho các tình huống NV **
 > Đơn khai bù cho **ngày đã qua** thì giữ nguyên cách cũ — duyệt là có công — và đó là đơn duy nhất
 > bị **hạn mức tháng** đếm. Luật chỉ áp từ ngày migrate trở đi (patch `v0_045` ghi mốc), không hồi tố.
 
-Khi NV tạo qua PWA (`api.attendance_request.create_attendance_request`), `reason` mặc định = **`On Duty`** → khi manager duyệt, HRMS đánh status **`Present`**. Nếu đơn đánh dấu `half_day` → status `Half Day`.
+Khi NV tạo qua PWA (`api.attendance_request.create_attendance_request`), `reason` không hợp lệ → **`On Duty`** → khi duyệt xong, HRMS đánh status **`Present`**. Nếu đơn đánh dấu `half_day` → status `Half Day`.
 
 > **WFH dùng CHUNG đơn này** với `reason = "Work From Home"` (hiện trong form Đề xuất khi
-> `enable_wfh_mode` bật). `create_attendance_request` cho phép cả `On Duty` lẫn `Work From Home`;
+> `enable_wfh_mode` bật). `create_attendance_request` nhận `On Duty`, `Off-site Work` và `Work From Home`;
 > `get_my_attendance_requests` trả về mọi reason (kèm `custom_work_location_label`). Flow check-in
 > GPS của ngày WFH: xem [Làm việc từ xa (WFH)](HR-WFH-Approval.html).
 
@@ -118,7 +157,8 @@ không bị hạn để còn tạo thủ công thay NV. Xem
 ## 2. Duyệt: 1 bước hoặc 2 cấp
 
 Chế độ đặt ở **HR Approval Inbox Settings** → dòng *Attendance Request* → cột **Duyệt 2 cấp**
-(`two_level_approval`). **Hiện đang tắt = 1 bước** (chốt 17/09/2026).
+(`two_level_approval`). **Hiện đang bật = 2 cấp** (patch `v0_043` từng tắt riêng dòng này ngày 17/09/2026;
+cấu hình sau đó đã bật lại). Áp chung cho cả ba `reason`.
 
 **1 bước** — như trước 09/2026:
 
@@ -163,7 +203,7 @@ sang đây là từ chối xong lại đi chấm công. Workflow còn chặn m�
 
 | Trường | Ý nghĩa |
 |---|---|
-| `custom_approval_state` | *Pending Manager* / *Manager Approved* / *Rejected*. Đơn nộp trước 09/2026 để trống = *Pending Manager*. Khi thêm cột, migrate điền *Pending Manager* cho **mọi** đơn cũ, kể cả đơn đã duyệt — nên ô này không hiện thành cột trên danh sách và chỉ hiện trên form khi đơn còn nháp. Danh sách Desk hiện nhãn *Từ chối* đỏ cho đơn nháp mang *Rejected* |
+| `custom_approval_state` | *Pending Manager* / *Manager Approved* / *Rejected* / *Withdrawn*. Đơn nộp trước 09/2026 để trống = *Pending Manager*. Khi thêm cột, migrate điền *Pending Manager* cho **mọi** đơn cũ, kể cả đơn đã duyệt — nên ô này không hiện thành cột trên danh sách và chỉ hiện trên form khi đơn còn nháp. Danh sách Desk hiện nhãn *Từ chối* đỏ cho *Rejected*, *Đã thu hồi* xám cho *Withdrawn* |
 | `custom_manager_approved_by` / `_on` | Ai duyệt bước 1, lúc nào. HR submit thẳng thì ghi tên HR |
 | `custom_rejected_by` / `_on` / `_stage` / `custom_reject_reason` | Ai từ chối, lúc nào, ở bước nào (*Quản lý* / *HR* — cùng nhãn nhân viên thấy trên ứng dụng), lý do. Chỉ có giá trị khi *Rejected* |
 
@@ -189,12 +229,30 @@ PWA, Desk, bulk. Role *Attendance Request Approver* vẫn có quyền `submit` �
 duyệt một bước, nhưng bấm sẽ bị chặn. Người duyệt cuối submit thẳng một đơn chưa qua bước 1 = làm
 luôn bước đó, và bước đó vẫn phải qua luật không tự duyệt đơn của chính mình.
 
+### Nhân viên thu hồi (từ đợt 12/2026)
+
+`POST api.attendance_request.withdraw_attendance_request(name)` — chỉ phiếu **của chính nhân viên**,
+`docstatus = 0`, chưa *Rejected* (gọi lại khi đã *Withdrawn* trả `success` luôn). Khoá dòng
+(`for_update`) rồi mới đọc trạng thái, nên đua với người duyệt thì một bên thấy kết quả của bên kia.
+Ghi `custom_approval_state = Withdrawn` bằng `db_set` (cùng cửa với dấu từ chối — `validate` sẽ trả ô bước
+duyệt về giá trị DB), rồi `onduty_hooks.release_checkins_on_reject`: thu hồi bản `Attendance` dựng từ log
+theo phiếu, tính lại cờ skip, báo nhân viên ngày bị rút công. Người đang giữ phiếu trong hộp duyệt
+(người duyệt bước 1, hoặc HR + trưởng bộ phận đã duyệt nếu phiếu đang ở bước HR) nhận thông báo.
+
+*Rejected* và *Withdrawn* là hai **trạng thái chết** của một phiếu nháp (`attendance/request_states.py` —
+`DEAD_STATES`, `DEAD_STATES_SQL`, `is_dead`): mọi chỗ hỏi "phiếu nháp này còn sống không" đi qua đây —
+hộp duyệt, cổng chấm công ngoài, hạn mức, đếm đơn chờ, chặn trùng, khoá sửa / submit / xoá
+(`_guard_frozen`, `on_trash`), link thông báo, job khôi phục. `get_my_attendance_requests` trả phiếu đã thu
+hồi với `status = "Cancelled"` (bundle cũ gặp giá trị lạ là xếp vào "Chờ duyệt") kèm cờ `withdrawn = 1`;
+`trail` có bước `withdraw`.
+
 ### Cách NV tạo đơn
 
-1. Mở form **"Đề xuất"** (FAB tab Bảng công / link tab Chấm công / hộp thoại "Ngoài vùng văn phòng") → chọn loại
-2. Chọn khoảng ngày (`from_date` → `to_date`), nhập lý do (`explanation`)
-3. (Tùy chọn) đánh dấu nửa ngày → `half_day`
-4. Submit → tạo Attendance Request `docstatus = 0` (`reason = On Duty`)
+1. Chấm công bù / WFH: FAB **"Đề xuất"** (tab Bảng công / tab Đơn bù). Công tác ngoài: FAB **"Tạo phiếu"**
+   tab **Công tác ngoài**, link dưới nút chấm công, hoặc hộp thoại "Ngoài vùng văn phòng"
+2. Chọn khoảng ngày (`from_date` → `to_date`) — lịch đã khoá phía ngày không hợp lệ của loại — nhập lý do (`explanation`)
+3. (Tùy chọn, không có ở Công tác ngoài) đánh dấu nửa ngày → `half_day`
+4. Gửi → tạo Attendance Request `docstatus = 0`
 
 ### Cách duyệt
 
@@ -202,7 +260,7 @@ luôn bước đó, và bước đó vẫn phải qua luật không tự duyệt
    mỗi người chỉ thấy đơn ở đúng bước của mình
 2. Review reason + explanation
 3. **1 bước:** bấm **Duyệt** → `action = "Submit"` → `doc.submit()` → HRMS tạo Attendance (status
-   `Present`, hoặc `Half Day` nếu đánh dấu nửa ngày)
+   `Present`, hoặc `Half Day` nếu đánh dấu nửa ngày; `Off-site Work` không tạo)
 4. **2 cấp:** trưởng bộ phận bấm **Duyệt (Trưởng bộ phận)** (`action = "Manager Approve"`) → đơn lên
    HR; HR bấm **Duyệt (HR)** (`action = "HR Approve"` — chỉ hợp lệ ở bước HR) → `doc.submit()`. Tên
    cũ `Submit` (bundle PWA cũ) nghĩa là "duyệt ở bước hiện tại", không bao giờ nhảy qua bước HR.
@@ -217,15 +275,16 @@ luôn bước đó, và bước đó vẫn phải qua luật không tự duyệt
 > Tab "Cần duyệt" hiện theo role trong **HR Approval Inbox Settings** (`viewer_roles` /
 > `approver_roles` của dòng AR, mặc định *Leave Approver, HR Manager, System Manager*). Người duyệt
 > còn cần role **`Attendance Request Approver`** (Custom DocPerm: submit, cancel, delete — không có
-> write; từ chối trên app là xoá đơn nên cần delete).
+> write).
 
 ### Reject
 
 Người duyệt bấm **Từ chối** (`api.approval.act`): PWA gửi `action = "Manager Reject"` (1 bước và
 bước 1 của 2 cấp) hoặc `"HR Reject"` (bước HR). Bundle cũ còn gửi `"Cancel"` / `"Reject"`. Xử lý tuỳ
 docstatus của đơn:
-- Đơn **Draft** (`docstatus == 0`, đơn còn chờ duyệt) → code gọi **`doc.delete()`** → **XOÁ hẳn** đơn
-  (không set docstatus = 2; `cancel()` một draft sẽ lỗi *"Cannot cancel a draft"*).
+- Đơn **Draft** (`docstatus == 0`, đơn còn chờ duyệt) → **giữ đơn**, `custom_approval_state = Rejected`
+  + người / lúc / bước / lý do (`api.approval._reject_attendance_request`, từ 29/10/2026; trước đó
+  `doc.delete()` xoá hẳn đơn).
 - Đơn **đã submit** (`docstatus == 1`) → chỉ tên cũ `Cancel` / `Reject` mới thành **`doc.cancel()`**
   (native revert Attendance). `Manager Reject` / `HR Reject` bị từ chối với *"Đơn đã được duyệt xong"* —
   nên người duyệt bấm Từ chối trên màn hình cũ, khi người khác vừa duyệt xong, không huỷ nhầm đơn.
@@ -233,7 +292,7 @@ docstatus của đơn:
 
 **Reject bắt buộc kèm lý do** (mục 13): mọi tên từ chối nằm trong `REJECT_ACTIONS` → thiếu `reason`
 thì `frappe.throw("Vui lòng nhập lý do từ chối.")`. Lý do được **báo cho nhân viên** kèm thông báo
-(dòng *"Lý do: …"*). NV phải tạo đơn Chấm công bù mới nếu muốn lại.
+(dòng *"Lý do: …"*). NV phải tạo đơn mới nếu muốn lại.
 
 ---
 
@@ -328,24 +387,18 @@ Desk → Attendance list → filter `hr_warning_type` để thấy:
 
 ### Case A: NV đi công tác 3 ngày liên tục (T2-T4)
 
-1. NV tạo "Chấm công bù" (tab Bảng công → nút "Đề xuất"):
-   - from_date = T2, to_date = T4
-   - reason = `On Duty`
-   - explanation = "Công tác Hà Nội gặp khách hàng"
-2. Người duyệt chấm công duyệt qua tab "Cần duyệt" (khi bật 2 cấp: thêm bước HR)
-3. HRMS tạo 3 Attendance records (T2, T3, T4) với status = Present
-4. Hook fill working_hours = 9h (ca 8-17h) - 1h break = 8h cho mỗi ngày
-5. Salary Slip kỳ này tính bình thường — 3 ngày Present tương đương
+1. Trước chuyến đi, NV tạo **phiếu Công tác ngoài** (tab Công tác ngoài → "Tạo phiếu"):
+   `from_date = T2`, `to_date = T4`, `reason = Off-site Work`, `explanation = "Công tác Hà Nội gặp khách hàng"`
+2. Ngay khi gửi, cổng chấm công ngoài văn phòng mở cho T2–T4; NV chấm vào / ra ở Hà Nội mỗi ngày
+3. Trưởng bộ phận rồi HR duyệt → phiếu submit, **không** tạo Attendance; log Remote-PWA T2–T4 mở cờ
+4. Auto attendance dựng công từng ngày theo giờ thật (cắt về khung ca, trừ nghỉ trưa như ngày thường)
+5. Ngày nào thiếu một đầu → 0 giờ → Absent (theo ngưỡng ca); NV gửi `On Duty` cho đúng ngày đó
 
-> ⚠️ Đơn này nộp **trước chuyến đi** nên là **giấy phép**: mỗi ngày T2/T3/T4 vẫn phải có **ít nhất một
-> lần chấm công** (ở Hà Nội cũng được — đơn đã tắt kiểm tra vị trí). Ngày nào không chấm lần nào thì
-> ngày đó bị thu hồi công, muốn tính lại phải gửi **đơn khai bù** cho đúng ngày đó.
-
-> **WFH** (làm tại nhà): chọn loại **"Làm việc tại nhà (WFH)"** ngay trong form Đề xuất này (khi `enable_wfh_mode` bật) — xem [Làm việc từ xa (WFH)](HR-WFH-Approval.html).
+> **WFH** (làm tại nhà): chọn loại **"Làm việc tại nhà (WFH)"** trong form Đề xuất (khi `enable_wfh_mode` bật) — xem [Làm việc từ xa (WFH)](HR-WFH-Approval.html).
 
 ### Case B: NV quên check-out
 
-NV tạo "Chấm công bù" cho đúng ngày quên (`from_date = to_date`), `reason = On Duty`, ghi `explanation = "Quên check-out"`. Người duyệt duyệt qua "Cần duyệt" → Attendance status = Present, hook fill working_hours = giờ ca chuẩn - break.
+NV tạo "Chấm công bù" cho đúng ngày quên (`from_date = to_date`), `reason = On Duty`, ghi `explanation = "Quên check-out"`. Trưởng bộ phận rồi HR duyệt → Attendance status = Present (đè bản Absent nếu auto attendance đã chấm), working_hours = giờ ca chuẩn - break, giờ vào từ log vẫn hiện. Ngày đó có phiếu `Off-site Work` cũng vậy — hai phiếu chồng ngày được.
 
 ### Case C: NV làm ca chiều (14:00-22:00) — không bị trừ break trưa
 

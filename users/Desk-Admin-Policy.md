@@ -53,7 +53,7 @@ nav_order: 2
 ## 3. Vài flag hay dùng
 
 - **Selfie**: mặc định **bật** → nhân viên buộc chụp ảnh khi chấm công.
-- **`enable_wfh_mode`**: bật để nhân viên thấy lựa chọn **WFH** trong form "Đề xuất" của app. Tắt → chỉ còn "Chấm công bù / Công tác".
+- **`enable_wfh_mode`**: bật để nhân viên thấy lựa chọn **WFH** trong form "Đề xuất" của app. Tắt → form ở tab Đơn bù chỉ còn "Chấm công bù" (phiếu Công tác ngoài có tab riêng, không phụ thuộc cờ này).
 
 > ⚠️ **Cấp phép năm KHÔNG còn ở HR Policy.** Cơ chế cũ (cấp phép theo số ngày chấm công) đã gỡ. Phép giờ dùng **Earned Leave native** — xem [Cấp phép](Desk-HR-CapPhep.html).
 

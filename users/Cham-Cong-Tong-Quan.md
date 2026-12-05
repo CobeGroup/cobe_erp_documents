@@ -254,7 +254,7 @@ Lưu ý device-aware: việc "đã đăng ký" tính theo đúng máy hiện t�
 
 Trên `/my-workspace`, user có quyền (theo **HR Approval Inbox Settings**, mặc định role *Leave Approver* / *HR Manager* / *System Manager*) thấy tab **Cần duyệt** — gom đơn đang chờ:
 - **Leave Application** (workflow `HR Leave Approval 2-Step`)
-- **Attendance Request** (gồm WFH / On Duty)
+- **Attendance Request** (gồm WFH / On Duty — Chấm công bù / Off-site Work — Công tác ngoài)
 
 Manager Approve/Reject ngay trên mobile. Manager chỉ thao tác được đơn mình là leave_approver (trừ khi có role HR Manager / System Manager override).
 

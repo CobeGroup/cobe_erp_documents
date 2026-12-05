@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 300" width="960" height="300" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Hành trình: đi công tác Long An, quên chấm công ra, khai bù</title>
+  <desc>Hai hàng ba bước. Hàng trên: ngày 07/12 tạo phiếu Công tác ngoài cho ngày 08/12; phiếu được duyệt hai cấp; ngày 08/12 chấm công vào ở Long An lúc 07:55 nhưng quên chấm công ra. Hàng dưới: nếu chưa gửi đơn, hệ thống tính ngày đó 0 giờ, vắng; tối 08/12 gửi đơn Chấm công bù cho chính ngày đó; duyệt hai cấp xong ngày đó có mặt, đủ giờ ca.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      a rect { cursor: pointer; }
+      a:hover rect { stroke-width: 3; }
+      .t1 { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .t2 { font-size: 13px; fill: #334155; }
+      .t3 { font-size: 11.5px; fill: #64748b; }
+      .lab { font-size: 12.5px; font-weight: 700; letter-spacing: .3px; }
+      .note { font-size: 12px; fill: #475569; font-style: italic; }
+    </style>
+  </defs>
+  <rect width="960" height="300" fill="#ffffff"/>
+  <text x="15" y="26" class="lab" fill="#5b21b6">PHIẾU CÔNG TÁC NGOÀI — MỞ QUYỀN CHẤM CÔNG Ở NGOÀI</text>
+  <a xlink:href="../../../Hanh-Trinh-Cham-Cong-Bu.html#tao-phieu" href="../../../Hanh-Trinh-Cham-Cong-Bu.html#tao-phieu" target="_top">
+    <rect x="15" y="40" width="290" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="160.0" y="71.0" text-anchor="middle" class="t1">① 07/12 · Tạo phiếu Công tác ngoài</text>
+    <text x="160.0" y="90.0" text-anchor="middle" class="t2">cho ngày 08/12, đi Long An</text>
+    <text x="160.0" y="109.0" text-anchor="middle" class="t3">tab Công tác ngoài → Tạo phiếu</text>
+  </a>
+  <a xlink:href="../../../Hanh-Trinh-Cham-Cong-Bu.html#duyet-phieu" href="../../../Hanh-Trinh-Cham-Cong-Bu.html#duyet-phieu" target="_top">
+    <rect x="335" y="40" width="290" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="480.0" y="71.0" text-anchor="middle" class="t1">② Phiếu được duyệt 2 cấp</text>
+    <text x="480.0" y="90.0" text-anchor="middle" class="t2">trưởng bộ phận → HR</text>
+    <text x="480.0" y="109.0" text-anchor="middle" class="t3">chưa duyệt vẫn chấm ngoài được</text>
+  </a>
+  <a xlink:href="../../../Hanh-Trinh-Cham-Cong-Bu.html#cham-cong-ngoai" href="../../../Hanh-Trinh-Cham-Cong-Bu.html#cham-cong-ngoai" target="_top">
+    <rect x="655" y="40" width="290" height="92" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="800.0" y="71.0" text-anchor="middle" class="t1">③ 08/12 · Chấm công vào ở Long An</text>
+    <text x="800.0" y="90.0" text-anchor="middle" class="t2">07:55 — quên chấm công ra</text>
+    <text x="800.0" y="109.0" text-anchor="middle" class="t3">chỉ có giờ vào</text>
+  </a>
+  <line x1="307" y1="86.0" x2="331" y2="86.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="627" y1="86.0" x2="651" y2="86.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="945" y="178" text-anchor="end" class="lab" fill="#1e40af">ĐƠN CHẤM CÔNG BÙ — CẤP CÔNG CHO NGÀY QUÊN</text>
+  <path d="M800.0,134 L800.0,156 L160.0,156 L160.0,186" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <a xlink:href="../../../Hanh-Trinh-Cham-Cong-Bu.html#quen-cham-ra" href="../../../Hanh-Trinh-Cham-Cong-Bu.html#quen-cham-ra" target="_top">
+    <rect x="15" y="190" width="290" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="160.0" y="221.0" text-anchor="middle" class="t1">④ Chưa gửi đơn gì thêm</text>
+    <text x="160.0" y="240.0" text-anchor="middle" class="t2">ngày 08/12 = 0 giờ → Vắng</text>
+    <text x="160.0" y="259.0" text-anchor="middle" class="t3">thiếu một đầu, theo ngưỡng của ca</text>
+  </a>
+  <a xlink:href="../../../Hanh-Trinh-Cham-Cong-Bu.html#gui-cham-cong-bu" href="../../../Hanh-Trinh-Cham-Cong-Bu.html#gui-cham-cong-bu" target="_top">
+    <rect x="335" y="190" width="290" height="92" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="480.0" y="221.0" text-anchor="middle" class="t1">⑤ Tối 08/12 · Gửi Chấm công bù</text>
+    <text x="480.0" y="240.0" text-anchor="middle" class="t2">cho chính ngày 08/12</text>
+    <text x="480.0" y="259.0" text-anchor="middle" class="t3">chồng ngày với phiếu Công tác ngoài</text>
+  </a>
+  <a xlink:href="../../../Hanh-Trinh-Cham-Cong-Bu.html#ket-qua" href="../../../Hanh-Trinh-Cham-Cong-Bu.html#ket-qua" target="_top">
+    <rect x="655" y="190" width="290" height="92" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="800.0" y="221.0" text-anchor="middle" class="t1">⑥ Duyệt 2 cấp → Có mặt</text>
+    <text x="800.0" y="240.0" text-anchor="middle" class="t2">đủ giờ ca cho ngày 08/12</text>
+    <text x="800.0" y="259.0" text-anchor="middle" class="t3">giữ giờ vào 07:55 đã quẹt</text>
+  </a>
+  <line x1="307" y1="236.0" x2="331" y2="236.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="627" y1="236.0" x2="651" y2="236.0" stroke="#475569" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

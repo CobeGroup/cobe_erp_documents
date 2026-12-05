@@ -1,20 +1,28 @@
 ---
-title: "Chấm công ngoài VP & Đề xuất chấm công bù"
+title: "Chấm công ngoài VP: Công tác ngoài & Chấm công bù"
 layout: default
 parent: Chấm công
 grand_parent: Chấm công & HR
 nav_order: 2
 ---
 
-# Nhân viên: Chấm công ngoài văn phòng & Đề xuất chấm công bù
+# Nhân viên: Phiếu Công tác ngoài & Đơn Chấm công bù
 {: .no_toc }
 
-**Dành cho:** Nhân viên đi công tác / làm ngoài / quên check-in · **Thời lượng:** ~4 phút
+**Dành cho:** Nhân viên đi công tác / làm ngoài văn phòng / quên chấm công · **Thời lượng:** ~5 phút
 {: .fs-3 .text-grey-dk-000 }
 
-> Bình thường app **bắt chấm công đúng tại văn phòng**. Khi bạn **đi công tác, làm ngoài, hoặc quên
-> check-in**, hãy tạo **Đề xuất chấm công bù** ngay trong app — quản lý duyệt 1 lần là ngày đó được
-> tính **Có mặt**.
+> Bình thường ứng dụng **chỉ cho chấm công tại văn phòng**. Ngoại lệ có **hai loại phiếu, mỗi loại một
+> việc**:
+>
+> - **Phiếu Công tác ngoài** (`Off-site Work`) — xin phép **chấm công ở ngoài văn phòng** cho hôm nay
+>   hoặc ngày tới. Phiếu **không tự cấp công**: ngày đó bạn vẫn chấm công vào và ra, công tính theo giờ
+>   chấm thật.
+> - **Đơn Chấm công bù** (`On Duty`) — khai cho **hôm nay hoặc ngày đã qua** bị **quên chấm công**.
+>   Duyệt xong là ngày đó **có công**.
+>
+> Cả hai cùng là chứng từ `Attendance Request`, cùng đi qua **hai cấp duyệt** (trưởng bộ phận → HR), và
+> **thu hồi được** khi chưa duyệt xong.
 
 <details open markdown="block">
   <summary>Mục lục</summary>
@@ -27,215 +35,264 @@ nav_order: 2
 
 ## Toàn cảnh
 
-```mermaid
-%%{init:{'theme':'base','themeVariables':{'fontSize':'15px'}}}%%
-flowchart LR
-  classDef p fill:#e6f4ff,stroke:#299dd8,color:#0b4a6f;
-  classDef o fill:#fff7e6,stroke:#fa8c16,color:#873800;
-  classDef g fill:#f6ffed,stroke:#54ab78,color:#135200;
-  classDef r fill:#fff1f0,stroke:#f5222d,color:#a8071a;
-  A["Ở ngoài VP<br/>(công tác / quên)"] --> B["Tạo Đề xuất<br/>trong app"]
-  B --> C["Chờ quản lý<br/>duyệt"]
-  C -- "Duyệt" --> OK["Ngày tính<br/>Có mặt (P)"]
-  C -- "Từ chối / Hủy" --> RJ["Ngày không có công<br/>(coi như vắng)"]
-  class A,B p
-  class C o
-  class OK g
-  class RJ r
-```
+<div style="position:relative;width:100%;padding-bottom:42.708%">
+  <object type="image/svg+xml" data="images/svg/cham-cong/chon-phieu.svg" style="position:absolute;inset:0;width:100%;height:100%;border:0">
+    <img src="images/svg/cham-cong/chon-phieu.svg" alt="Sơ đồ hai hàng. Hàng trên: hôm nay hoặc ngày tới làm việc ngoài văn phòng, tạo phiếu Công tác ngoài, chấm công vào và ra tại nơi làm việc, công tính theo giờ quẹt thật khi phiếu được duyệt. Nhánh nét đứt: quên chấm vào hoặc ra thì gửi thêm đơn Chấm công bù. Hàng dưới: hôm nay hoặc ngày đã qua quên chấm công, gửi đơn Chấm công bù, trưởng bộ phận rồi HR duyệt, ngày đó có mặt đủ giờ ca. Dải cuối: chưa duyệt xong mà không cần nữa thì bấm Thu hồi." style="width:100%;height:auto">
+  </object>
+</div>
+
+👆 **Bấm vào từng ô trong sơ đồ** để mở phần giải thích.
+{: .fs-3 }
 
 | Bạn gặp tình huống | Việc cần làm |
 |---|---|
-| Quên check-in / check-out một ngày | Tạo **Đề xuất chấm công bù** cho ngày đó — ngay trong ngày hay từ hôm sau đều được, xem [Quên chấm công hôm nay](#quen-cham-cong-hom-nay) |
-| Đi công tác, gặp khách ở xa cả ngày | Tạo **Đề xuất chấm công bù** (Công tác) |
-| Được duyệt làm việc tại nhà | Tạo **Đề xuất WFH** (nếu công ty bật WFH) |
-| Bạn là KTV / Sales được phép ra-vào ngoài VP | Đã được HR mở quyền sẵn — xem [mục A](#a-khi-nào-được-chấm-công-ngoài-văn-phòng) |
+| Hôm nay hoặc ngày mai **đi tỉnh, gặp khách, đi thẳng hiện trường** — không chấm công ở văn phòng được | Tạo **phiếu Công tác ngoài**, rồi **chấm công vào và ra** tại nơi làm việc — xem [mục B](#cong-tac-ngoai) |
+| **Quên chấm công** vào hoặc ra (hết pin, mất sóng, quên) — hôm nay hoặc ngày đã qua | Gửi **đơn Chấm công bù** cho ngày đó — xem [mục C](#cham-cong-bu) |
+| Đi công tác có phiếu, nhưng **quên chấm công ra** (hoặc vào) | Gửi thêm **đơn Chấm công bù** cho chính ngày đó. Hai phiếu chồng ngày được |
+| Đã gửi phiếu / đơn nhưng **không cần nữa** (huỷ chuyến, gửi nhầm ngày) | **Thu hồi** khi chưa duyệt xong — xem [mục D](#thu-hoi) |
+| Được duyệt làm việc tại nhà | Gửi **đơn WFH** (nếu công ty bật WFH) — xem [Làm việc từ xa](HR-WFH-Approval.html) |
+| Bạn là KTV / Sales được HR mở quyền chấm công ngoài văn phòng | Xem [mục A](#khi-nao-duoc-cham-ngoai) và bản riêng [KTV hiện trường](Guide-KTV-ChamCong.html) |
 
 ---
 
 ## A. Khi nào được chấm công ngoài văn phòng?
+{: #khi-nao-duoc-cham-ngoai }
 
-App so vị trí GPS của bạn với **địa điểm văn phòng**. Có **3 trường hợp**:
+Ứng dụng so vị trí GPS của bạn với **địa điểm văn phòng**:
 
 | Trường hợp | Vào (IN) | Ra (OUT) |
 |---|---|---|
-| **Nhân viên thường** (mặc định) | Phải **đúng tại VP** | Phải **đúng tại VP** |
-| **Được HR mở quyền "ra ngoài"** (vd KTV, Sales) | Tuỳ cấu hình: đúng VP **hoặc** ngoài VP | **Ngoài VP** thoải mái |
-| **Ngày có Đề xuất chấm công bù / Công tác** | **Ngoài VP** được (cho ngày đó) | **Ngoài VP** được (cho ngày đó) |
+| **Nhân viên thường** (mặc định) | Phải **đúng tại văn phòng** | Phải **đúng tại văn phòng** |
+| **Được HR mở quyền "ra ngoài"** (vd KTV, Sales) | Tuỳ cấu hình: đúng văn phòng **hoặc** ngoài văn phòng | **Ngoài văn phòng** được |
+| **Hôm nay có phiếu Công tác ngoài** (hoặc đơn Chấm công bù / WFH cho hôm nay) — kể cả **đang chờ duyệt** | **Ngoài văn phòng** được | **Ngoài văn phòng** được |
 
-Nếu bạn **không thuộc 2 nhóm sau** mà đứng ngoài VP bấm chấm công, app báo lỗi
-**"Ngoài vùng văn phòng (cách … m)"** và **không** ghi nhận:
+Đứng ngoài văn phòng mà không thuộc hai nhóm dưới, ứng dụng báo **"Ngoài vùng văn phòng (cách … m)"**,
+không ghi nhận, và mời bạn tạo phiếu Công tác ngoài:
 
 <img src="images/guide/nhanvien/06-checkin-error.png" width="240" alt="Lỗi: ngoài vùng văn phòng">
 
-> 💡 Đây **không phải** lỗi máy — chỉ là bạn đang đứng **ngoài địa điểm được phép**. Nếu hôm đó bạn
-> **đi công tác / làm ngoài**, hãy tạo **Đề xuất chấm công bù** (mục B) → ngày đó app sẽ cho bạn chấm
-> công ngoài VP **và** tính công.
-
 > 🔑 Quyền "ra ngoài cố định" (KTV/Sales) do **HR cấu hình** trong **HR Policy → Whitelist**
-> (xem [HR: Whitelist chấm công](HR-Policy.html)). Bạn **không tự bật** được — cần báo HR.
+> (xem [HR Policy & Whitelist](HR-Policy.html)). Bạn **không tự bật** được — cần báo HR.
 
 ---
 
-## B. Tạo Đề xuất chấm công bù (trên app)
+## B. Phiếu Công tác ngoài
+{: #cong-tac-ngoai }
 
-**Bước 1 —** Mở form **Đề xuất chấm công** bằng **1 trong 2 lối** (cùng 1 form):
+Dùng khi **hôm nay hoặc ngày tới** bạn làm việc ở ngoài văn phòng: đi tỉnh, gặp khách cả ngày, đi
+thẳng tới công trình. Phiếu là **giấy phép chấm công ở ngoài** — **không phải giấy xin công**.
 
-- **Ngay tab Chấm công:** dưới nút chấm công có dòng **"Đi công tác / làm ngoài? Đề xuất chấm công bù"** —
-  bấm là mở thẳng. Khi bấm Check-in **bị chặn *"Ngoài vùng văn phòng"***, app cũng hỏi luôn *"Tạo đề xuất?"*.
-- **Tab Bảng công** (lịch sử công): bấm nút tròn **➕ Đề xuất** ở góc dưới phải.
+### Tạo phiếu
+{: #tao-phieu-cong-tac-ngoai }
+
+**Bước 1 —** Mở form **Phiếu Công tác ngoài** bằng **một trong ba lối**:
+
+- **Tab Công tác ngoài** (màn Chấm công) → nút tròn **Tạo phiếu** góc dưới phải.
+- **Tab Chấm công** → dòng **"Đi công tác / làm ngoài? Tạo phiếu Công tác ngoài"** dưới nút chấm công.
+- Bấm chấm công mà bị chặn **"Ngoài vùng văn phòng"** → hộp thoại hỏi luôn → bấm **Tạo đề xuất**.
+
+<img src="images/guide/offsite/01-checkin-link.png" width="240" alt="Tab Chấm công — dòng Tạo phiếu Công tác ngoài dưới nút chấm công">
+
+> 📱 Trên điện thoại màn hẹp, tab **Công tác ngoài** có thể nằm khuất ở cuối thanh tab: bấm **···**
+> ở cuối thanh tab, hoặc vuốt thanh tab sang trái.
+
+**Bước 2 —** Điền form:
+
+<img src="images/guide/offsite/03-form.png" width="240" alt="Form Phiếu Công tác ngoài — khung cảnh báo, khoảng ngày, lý do">
+
+- **Khoảng ngày:** từ **hôm nay trở đi** (chọn được nhiều ngày liên tục nếu chuyến đi kéo dài). Ngày đã
+  qua không chọn được — ngày đã qua mà quên chấm công thì dùng **đơn Chấm công bù**.
+- **Lý do:** ghi rõ đi đâu, làm gì — vd *"Lắp đặt hệ thống lọc cho khách ở Long An, đi thẳng từ nhà"*.
+- Phiếu này **không có ô Nửa ngày** và **không tính vào hạn mức tháng**.
+
+**Bước 3 —** Bấm **Gửi đề xuất**. Ứng dụng báo *"Đã gửi phiếu. Bạn chấm công ở ngoài được ngay; công chỉ
+được tính khi phiếu được duyệt."* Phiếu hiện ở tab **Công tác ngoài → Chờ duyệt**:
+
+<img src="images/guide/offsite/02-tab.png" width="240" alt="Tab Công tác ngoài — phiếu Chờ duyệt và phiếu Chờ HR duyệt">
+
+### Công được tính thế nào
+{: #cong-tinh-the-nao }
+
+Ngày có phiếu, bạn **chấm công như mọi ngày** — chỉ khác là đứng ở đâu cũng chấm được. Công tính theo
+**giờ chấm thật** và **luật giờ của ca** (dưới ngưỡng vắng là vắng, dưới ngưỡng nửa ngày là nửa ngày):
+
+| Ngày có phiếu Công tác ngoài | Kết quả |
+|---|---|
+| Chấm **đủ vào và ra**, phiếu **được duyệt** | Công theo **giờ thật** từ lúc vào tới lúc ra, như ngày thường |
+| Chỉ chấm **vào** (quên ra) hoặc chỉ chấm **ra** | **0 giờ → Vắng**. Gửi thêm **[đơn Chấm công bù](#cham-cong-bu)** cho ngày đó |
+| **Không chấm** lần nào | **Không có công** |
+| Phiếu **còn chờ duyệt** | Các lần chấm ở ngoài **chưa được tính** — chờ phiếu được duyệt |
+| Phiếu **bị từ chối** hoặc **bạn thu hồi** | Các lần chấm ở ngoài theo phiếu **không được tính**. Lần chấm **tại văn phòng** trong ngày vẫn tính như thường |
+
+> ⚠️ **Duyệt phiếu không cấp công.** Phiếu chỉ cho phép lần chấm công ở ngoài được tính. Muốn ngày đó
+> có công thì phải có **lần chấm vào và lần chấm ra**; thiếu thì khai bằng đơn Chấm công bù.
+
+---
+
+## C. Đơn Chấm công bù
+{: #cham-cong-bu }
+
+Dùng khi bạn **có đi làm** mà **quên chấm công** (vào, ra, hoặc cả hai) — **hôm nay** hoặc **ngày đã
+qua**. Duyệt xong là ngày đó **có mặt, đủ giờ ca**; nếu hôm đó có một lần chấm công thì giờ đó vẫn hiện
+trên bảng công.
+
+**Bước 1 —** Mở form **Đề xuất chấm công**: tab **Đơn bù** hoặc tab **Bảng công** → nút tròn **Đề xuất**
+góc dưới phải.
 
 <img src="images/guide/dexuat/01-fab.png" width="240" alt="Tab Bảng công — nút Đề xuất">
 
-**Bước 2 —** Điền form **Đề xuất chấm công**:
+**Bước 2 —** Điền form:
 
-<img src="images/guide/dexuat/02-form.png" width="240" alt="Form Đề xuất chấm công bù">
+<img src="images/guide/dexuat/02-form.png" width="240" alt="Form Đề xuất chấm công — loại Chấm công bù">
 
-- **Loại đề xuất:**
-  - **Chấm công bù / Công tác** — chọn **hôm nay** hoặc **ngày đã qua** là khai bù ngày quên chấm công
-    (duyệt là có công); chọn **ngày tới** là xin phép trước để chấm công ngoài văn phòng (ngày đó vẫn
-    phải chấm công thì mới có công).
-  - **Làm việc tại nhà (WFH)** — chỉ hiện nếu công ty bật WFH; cần nhập thêm **địa điểm**.
-- **Khoảng ngày:** chọn **1 ngày** (vd hôm nay) hoặc **nhiều ngày** liên tục cần xin công.
-- **Nửa ngày:** tích nếu chỉ xin **nửa công** (chỉ áp dụng khi chọn đúng 1 ngày).
-- **Lý do:** ghi rõ để quản lý duyệt nhanh — vd *"Đi công tác HCM gặp khách ABC"* (đơn cho hôm nay), *"Hôm qua quên check-in vì
-  điện thoại hết pin"* (đơn khai bù cho ngày đã qua).
+- **Loại đề xuất:** **Chấm công bù (quên chấm công)** — hoặc **WFH** nếu công ty bật.
+- **Khoảng ngày:** **hôm nay trở về trước**. Ngày tới không chọn được — ngày tới mà sẽ làm ở ngoài thì
+  dùng **phiếu Công tác ngoài**.
+- **Nửa ngày:** tích nếu chỉ khai **nửa công** (chỉ khi chọn đúng 1 ngày).
+- **Lý do:** ghi rõ để người duyệt hiểu — vd *"Đi công tác Long An, đã chấm công vào ở đó nhưng quên
+  chấm công ra lúc 17:30"*.
 
-**Bước 3 —** Bấm **Gửi đề xuất**. App báo **"Đã gửi đề xuất, chờ quản lý duyệt"**. Đơn xuất hiện
-trên **Bảng công** với nhãn **"Đề xuất chấm bù"** + trạng thái **Chờ duyệt** (màu vàng):
+**Bước 3 —** Bấm **Gửi đề xuất**. Đơn hiện trên **Bảng công** với nhãn **Đề xuất Chấm công bù · Chờ
+duyệt**, và ở tab **Đơn bù**:
 
-<img src="images/guide/dexuat/03-pending.png" width="240" alt="Đơn đề xuất — trạng thái Chờ duyệt">
+<img src="images/guide/dexuat/03-pending.png" width="240" alt="Đơn Chấm công bù — trạng thái Chờ duyệt">
 
-> ⚠️ Đơn khai lùi ngày có **hạn nộp** (số ngày do công ty cấu hình) và mỗi tháng có **hạn mức số
-> ngày** — riêng cho từng loại đơn, và một đơn nhiều ngày tốn nhiều suất. Quá hạn hoặc hết hạn mức
-> thì app báo ngay khi gửi → nhờ **HR** xử lý tay. Không có luật "phải cùng tháng".
+> ⚠️ Đơn Chấm công bù có **hạn nộp** (số ngày do công ty cấu hình) và **hạn mức số ngày mỗi tháng** —
+> đơn nhiều ngày tốn nhiều suất, đơn đang chờ duyệt cũng tính. Quá hạn hoặc hết hạn mức thì ứng dụng báo
+> ngay khi gửi → liên hệ **HR**. Chi tiết: [Hạn mức ngày khai bù](Desk-HR-HanMucChamCongBu.html).
 
-> 💡 **Mẹo:** Tạo đơn **trước hoặc ngay trong ngày** đi công tác. Khi đã có đơn (dù **chưa duyệt**),
-> app **cho phép bạn chấm công ngoài VP** cho ngày đó.
->
-> ⏳ Nhưng các lần chấm công ngoài VP đó **chưa thành công** cho tới khi đơn **được duyệt**: đơn là
-> giấy phép, lần chấm công chỉ là bằng chứng giờ giấc. Đơn bị từ chối thì ngày đó **không có công**,
-> kể cả khi bạn đã chấm công đủ vào/ra. Ngày bạn có chấm công **tại văn phòng** thì vẫn tính như
-> thường, không phụ thuộc đơn.
+> 🔀 **Đơn Chấm công bù và phiếu Công tác ngoài chồng ngày được.** Đi công tác có phiếu mà quên chấm
+> công ra thì gửi đơn Chấm công bù cho chính ngày đó, không cần nhờ huỷ phiếu. Hai đơn Chấm công bù
+> (hoặc hai phiếu Công tác ngoài) trùng ngày thì vẫn bị chặn.
 
 ### Quên chấm công hôm nay thì làm gì?
 {: #quen-cham-cong-hom-nay }
 
-Điện thoại hết pin, mất sóng, hoặc đơn giản là quên — bạn có hai cách, cách nào cũng được tính công
-khi quản lý duyệt (từ 03/11/2026 — xem [Có gì mới — đợt 11/2026](Cham-Cong-Co-Gi-Moi-11-2026.html)):
-
 | Tình trạng hôm nay | Việc cần làm |
 |---|---|
-| Vẫn còn chấm công được (sạc được pin, mượn được sóng, đang ở VP) | **Chấm công ngay**, dù muộn — một lần là đủ để giữ công, không tốn hạn mức. Đang ở ngoài VP thì tạo đơn cho hôm nay trước rồi chấm |
-| Hôm nay không chấm được lần nào | Tạo **đơn cho hôm nay** ngay, hoặc **sáng hôm sau** tạo **đơn khai bù** cho ngày đó. Cả hai duyệt là có công, không cần lần chấm công — đổi lại tính vào **hạn mức tháng** và có **hạn nộp** |
-
-> ⚠️ **Đơn tạo trước cho ngày tới thì khác.** Đơn xin trước chỉ là giấy phép chấm công ở ngoài: ngày
-> đó không có lần chấm nào thì **2 giờ 20 sáng hôm sau hệ thống gỡ công**, **huỷ đơn** và báo cho bạn
-> (*"Ngày … không được tính công vì không có lần chấm công nào"*). Nếu hôm đó có đi làm, gửi **đơn khai
-> bù** cho ngày đó khi còn trong hạn nộp; quá hạn thì liên hệ HR khai hộ (HR khai hộ không tính vào
-> hạn mức của bạn). Công khai bù là **8 giờ, không có giờ vào/ra** vì hôm đó không có lần chấm nào.
+| Vẫn còn chấm công được (sạc được pin, có sóng lại, đang ở văn phòng) | **Chấm công ngay**, dù muộn — không tốn hạn mức. Đang ở ngoài văn phòng thì tạo **phiếu Công tác ngoài** cho hôm nay trước rồi chấm |
+| Hôm nay không chấm được lần nào, hoặc thiếu một đầu | Gửi **đơn Chấm công bù** cho hôm nay ngay, hoặc **sáng hôm sau** gửi cho ngày đó. Duyệt xong là có công, không cần lần chấm công — đổi lại tính vào **hạn mức tháng** và có **hạn nộp** |
 
 ---
 
-## C. Vòng đời một Đề xuất & tác động lên bạn
+## D. Thu hồi phiếu / đơn chưa duyệt xong
+{: #thu-hoi }
 
-Đơn đề xuất đi qua các trạng thái sau. Người duyệt là **người duyệt chấm công** của bạn — do HR gán
-riêng (Shift Request Approver), **có thể khác** người duyệt đơn nghỉ phép
-(xem [Duyệt chấm công bù](Duyet-Cham-Cong-Bu.html)).
+Gửi rồi mà **không cần nữa** — chuyến công tác bị huỷ, chọn nhầm ngày, gửi nhầm loại — bạn **tự thu
+hồi** được, không phải nhờ người duyệt từ chối. Áp dụng cho cả **phiếu Công tác ngoài**, **đơn Chấm công
+bù** và **đơn WFH**.
 
-```mermaid
-%%{init:{'theme':'base','themeVariables':{'fontSize':'14px'}}}%%
-flowchart TB
-  classDef p fill:#e6f4ff,stroke:#299dd8,color:#0b4a6f;
-  classDef g fill:#f6ffed,stroke:#54ab78,color:#135200;
-  classDef r fill:#fff1f0,stroke:#f5222d,color:#a8071a;
-  S0["① Bạn gửi đơn<br/>Chờ duyệt"] --> S1{"② Quản lý<br/>quyết định"}
-  S1 -- "Duyệt" --> S2{"③ Trong ngày<br/>có chấm công không?"}
-  S2 -- "Có" --> S4["④a Ngày = Có mặt (P)"]
-  S2 -- "Không lần nào" --> S5["④b Ngày công bị gỡ<br/>Muốn tính thì gửi đơn khai bù"]
-  S1 -- "Từ chối" --> S3["③b Từ chối<br/>Không có công<br/>Ngày để trống (vắng)"]
-  class S0 p
-  class S1 p
-  class S2 p
-  class S4 g
-  class S5 r
-  class S3 r
-```
+**Bước 1 —** Mở tab **Công tác ngoài** (hoặc **Đơn bù**) → nhóm **Chờ duyệt** → bấm vào phiếu → nút
+**Thu hồi**:
 
-| Trạng thái | Bạn thấy gì trên **Bảng công** | Tác động lên công của bạn |
-|---|---|---|
-| **Chờ duyệt** (vàng) | Đơn nằm trong danh sách, nhãn *Chờ duyệt* | **Chưa** tính công; ngày đó tạm thời chưa có kết quả |
-| **Chờ HR duyệt** (xanh dương) | *Chỉ khi công ty bật duyệt 2 cấp* — quản lý đã duyệt, đơn còn chờ HR | **Vẫn chưa** tính công |
-| **Đã duyệt** (xanh) | Đơn **biến mất**, thay bằng dòng công **Có mặt** (hoặc **WFH** / **Nửa ngày**) | Ngày được tính **Có mặt (P)**. Nếu bạn có check-in ngoài VP, các cảnh báo *"ngoài vùng / quên ra"* được **bỏ**. Riêng đơn tạo trước cho **ngày tới**: ngày đó chỉ giữ được công nếu bạn **có chấm công ít nhất một lần** |
-| **Từ chối** (đỏ) | Đơn rời *Bảng công*, sang tab **Đơn bù → Từ chối** kèm **người từ chối** và **lý do**; bạn cũng nhận thông báo | **Không** có công → ngày đó **để trống** trên bảng công (coi như **vắng**), trừ khi ngày đó có công hợp lệ khác. Sửa & gửi lại đơn mới nếu cần |
-| **Đã hủy** (xám) | Đơn **đã duyệt rồi bị huỷ** — tab **Đơn bù → Đã hủy**, kèm người huỷ và lý do | Công của ngày đó bị gỡ |
+<img src="images/guide/offsite/04-detail.png" width="240" alt="Chi tiết phiếu Chờ duyệt — nút Thu hồi">
 
-> 📂 **Tab "Đơn bù"** (cạnh *Chấm công* · *Bảng công*) liệt kê mọi đề xuất của bạn, chia **4 tab** — **Chờ
-> duyệt** · **Đã duyệt** · **Từ chối** · **Đã hủy** — mỗi đơn ghi **ai đã duyệt / từ chối / huỷ, lúc nào**.
-> Tab này không theo khoảng ngày của *Bảng công*: tab **Chờ duyệt** luôn hiện đủ, ba tab còn lại có ô chọn
-> **khoảng ngày** riêng (mặc định từ đầu tháng trước đến cuối tháng sau), lọc theo ngày của đơn.
+**Bước 2 —** Đọc hộp xác nhận rồi bấm **Thu hồi**:
 
-<img src="images/guide/dexuat/04-approved.png" width="240" alt="Sau khi duyệt — ngày hiện Có mặt">
+<img src="images/guide/offsite/05-withdraw-confirm.png" width="240" alt="Hộp xác nhận thu hồi phiếu Công tác ngoài">
 
-> ✅ **Đã duyệt = xong.** Hệ thống **tự tạo bảng công "Có mặt"** cho đúng ca làm của bạn — bạn **không
-> cần** làm thêm gì. Ngày này sẽ hiện **P** (hoặc **WFH**) trên báo cáo
-> [Bảng công tháng (COBE HR Attendance Sheet)](Desk-HR-BangCongThang.html).
+**Bước 3 —** Phiếu chuyển sang nhóm **Đã hủy** với nhãn **Đã thu hồi**, ghi rõ bạn thu hồi lúc nào.
+Người đang chờ duyệt phiếu nhận thông báo *"Nhân viên đã thu hồi phiếu …"*:
 
-> ⚠️ **Trừ một trường hợp: đơn tạo trước cho ngày tới.** Đơn loại đó là **giấy phép chấm công
-> ngoài văn phòng**, không phải giấy xin công — bạn vẫn phải **chấm công như thường** ở nơi đang làm.
-> Cả ngày không chấm lần nào thì sáng hôm sau ngày công bị gỡ, đơn được hệ thống huỷ và bạn nhận
-> thông báo; khi đó muốn tính công thì gửi **đơn khai bù** cho ngày đó (có hạn mức tháng và hạn nộp;
-> quá hạn thì liên hệ HR). Đơn cho **hôm nay** hoặc ngày đã qua không chịu điều kiện này. Xem
-> [Quên chấm công hôm nay](#quen-cham-cong-hom-nay).
+<img src="images/guide/offsite/06-withdrawn.png" width="240" alt="Nhóm Đã hủy — phiếu mang nhãn Đã thu hồi">
 
-> ❌ **Bị từ chối thì sao?** Ngày đó **không được tính công** — trên bảng công ô ngày để **trống**
-> (coi như vắng). Nếu thực tế bạn **có đi làm** mà bị từ chối nhầm, báo **quản lý / HR** — HR có thể
-> chỉnh tay hoặc bạn **gửi lại đơn** với lý do rõ hơn.
-
-> 🔁 **Đơn bị từ chối có gửi lại được không?** Được — tạo **đơn mới** cho ngày đó với lý do/bằng chứng
-> rõ hơn (vd ảnh, lịch hẹn khách). Đơn cũ vẫn xem lại được ở tab **Đơn bù → Từ chối**, kèm người từ
-> chối và lý do.
-
----
-
-## D. Người quản lý duyệt như thế nào?
-
-Quản lý (người duyệt chấm công của bạn) nhận **thông báo đẩy** + thấy đơn trong tab **Cần duyệt**. Đơn
-chấm công bù hiện **duyệt 1 bước** (khác nghỉ phép 2 bước):
-
-<img src="images/guide/duyet/05-attendance.png" width="240" alt="Quản lý mở đơn chấm công bù — nút Duyệt / Hủy">
-
-- **Duyệt** → hệ thống tự tạo công **Có mặt** cho bạn. Với đơn tạo trước cho **ngày tới**, ngày đó chỉ
-  giữ được công nếu bạn **có chấm công ít nhất một lần**.
-- **Từ chối** → đơn bị đóng, bạn nhận lý do và không có công ngày đó.
-
-> 🔁 Nếu công ty **bật duyệt 2 cấp**: quản lý duyệt xong thì đơn chuyển *Chờ HR duyệt* và **chưa** có
-> công; HR duyệt bước cuối mới có công.
-
-> 📘 Chi tiết phía người duyệt: [Duyệt chấm công bù](Duyet-Cham-Cong-Bu.html).
-
----
-
-## ⚠️ Lỗi thường gặp
-
-| Tình huống | Cách xử |
+| Điều cần biết | |
 |---|---|
-| Đứng ngoài VP, app báo **"Ngoài vùng văn phòng"** | Đúng cơ chế. Đi công tác → bấm **Tạo đề xuất** ngay trên hộp thoại báo lỗi (hoặc dòng "Đề xuất chấm công bù" dưới nút chấm công) để tạo đơn cho ngày đó |
-| Đã gửi đơn nhưng **chưa thấy duyệt** | Quản lý có thể chưa mở app — chờ chút hoặc nhắc quản lý; đơn vẫn nằm ở *Chờ duyệt* |
-| Đơn **Đã duyệt** mà Bảng công vẫn trống | Kéo **làm mới** danh sách; đơn duyệt xong sẽ chuyển thành dòng công **Có mặt** |
-| Quên **cả check-in lẫn check-out** | Tạo **1 đơn** cho ngày đó — ngay trong ngày hoặc từ hôm sau — duyệt là có công, không cần chấm công nữa (xem [Quên chấm công hôm nay](#quen-cham-cong-hom-nay)) |
-| Đơn tạo trước cho **ngày tới** đã duyệt mà sáng hôm sau công bị gỡ, kèm thông báo *"không có lần chấm công nào"* | Ngày đó bạn không chấm lần nào. Đơn cũ đã được **hệ thống huỷ** cùng lúc (nằm ở tab *Đã hủy*, có ghi lý do), nên nếu hôm đó có đi làm, bạn gửi **đơn khai bù** cho ngày đó khi còn trong hạn nộp; quá hạn thì thông báo sẽ hướng dẫn liên hệ HR |
-| Làm **nửa ngày ngoài**, nửa ngày ở VP | Tạo đơn **tích "Nửa ngày"**, ghi rõ lý do — quản lý duyệt sẽ tính nửa công |
-| Không thấy mục **WFH** trong "Loại đề xuất" | Công ty **chưa bật WFH** — báo HR bật `enable_wfh_mode` ([HR Policy](HR-Policy.html)) |
-| Cần xin bù **ngày đã lâu** | Quá **hạn nộp** của công ty (hoặc hết hạn mức đơn trong tháng) thì app chặn khi gửi → **báo HR** chỉnh tay trên Desk |
+| **Thu hồi được khi nào** | Phiếu còn **Chờ duyệt**, hoặc **Chờ HR duyệt** (trưởng bộ phận đã duyệt, HR chưa) |
+| **Phiếu đã duyệt xong** | Không tự thu hồi được — nhờ **người duyệt hoặc HR huỷ** |
+| **Sau khi thu hồi** | Phiếu không bị xoá, nhưng **hết hiệu lực**: không còn chấm công ngoài văn phòng theo phiếu, các lần đã chấm theo phiếu **không được tính công**, hạn mức tháng được trả lại |
+| **Cần lại cho ngày đó** | Tạo phiếu / đơn **mới** — phiếu đã thu hồi không sửa hay mở lại được |
+
+---
+
+## E. Trạng thái và tác động lên công
+{: #trang-thai }
+
+Phiếu Công tác ngoài nằm ở tab **Công tác ngoài**; đơn Chấm công bù và WFH nằm ở tab **Đơn bù**. Cả hai
+tab chia **4 nhóm** — **Chờ duyệt** · **Đã duyệt** · **Từ chối** · **Đã hủy** — mỗi phiếu ghi **ai đã
+duyệt / từ chối / huỷ / thu hồi, lúc nào**. Nhóm **Chờ duyệt** luôn hiện đủ; ba nhóm còn lại có ô chọn
+**khoảng ngày** riêng.
+
+| Trạng thái | Phiếu Công tác ngoài | Đơn Chấm công bù |
+|---|---|---|
+| **Chờ duyệt** (vàng) | Đã chấm công ngoài văn phòng được; các lần chấm **chưa được tính** | **Chưa** có công |
+| **Chờ HR duyệt** (xanh dương) | Trưởng bộ phận đã duyệt, HR chưa — **vẫn chưa** tính | Trưởng bộ phận đã duyệt, HR chưa — **vẫn chưa** có công |
+| **Đã duyệt** (xanh lá) | Các lần chấm ở ngoài được tính; công theo **giờ chấm thật** | Ngày đó **Có mặt**, đủ giờ ca (hoặc **Nửa ngày** / **WFH**) |
+| **Từ chối** (đỏ) | Các lần chấm ở ngoài **không được tính**. Kèm người từ chối và lý do; bạn nhận thông báo | **Không** có công. Kèm người từ chối và lý do |
+| **Đã thu hồi** (xám, nhóm *Đã hủy*) | Bạn tự thu hồi — như bị từ chối | Bạn tự thu hồi — không có công |
+| **Đã hủy** (xám) | Phiếu **đã duyệt rồi bị huỷ** — các lần chấm ở ngoài mất căn cứ | Đơn đã duyệt rồi bị huỷ — công của ngày đó bị gỡ |
+
+Khi một ngày bị rút công (phiếu bị từ chối, huỷ, thu hồi), bạn nhận thông báo ghi **đích danh ngày**.
+Nếu thực tế có đi làm: gửi **đơn mới** với lý do rõ hơn, hoặc liên hệ HR.
+
+---
+
+## F. Người duyệt
+{: #nguoi-duyet }
+
+Phiếu và đơn đi qua **hai cấp duyệt**:
+
+1. **Trưởng bộ phận** — người duyệt chấm công của bạn (HR gán riêng, **có thể khác** người duyệt nghỉ
+   phép). Duyệt xong phiếu chuyển **Chờ HR duyệt**, **chưa** có hiệu lực.
+2. **HR** — duyệt bước cuối. Từ lúc này phiếu mới có hiệu lực.
+
+Bạn không có trưởng bộ phận nào khác duyệt được (vd bạn là trưởng phòng) thì phiếu lên thẳng HR. Từ chối
+ở bước nào cũng bắt buộc kèm lý do, và bạn nhận được lý do đó.
+
+> 📘 Chi tiết phía người duyệt: [Duyệt chấm công bù & công tác ngoài](Duyet-Cham-Cong-Bu.html).
+
+---
+
+## Khi gặp trục trặc
+
+| Hiện tượng | Nguyên nhân | Cách gỡ |
+|---|---|---|
+| Đứng ngoài văn phòng, ứng dụng báo **"Ngoài vùng văn phòng"** | Hôm nay chưa có phiếu nào cho phép chấm ở ngoài | Bấm **Tạo đề xuất** ngay trên hộp thoại để tạo phiếu Công tác ngoài, rồi chấm lại |
+| Không thấy tab **Công tác ngoài** | Thanh tab bị khuất trên màn hẹp, hoặc ứng dụng còn bản cũ | Bấm **···** cuối thanh tab / vuốt thanh tab. Vẫn không có thì đóng hẳn ứng dụng và mở lại để tải bản mới |
+| Chọn ngày tới cho đơn **Chấm công bù** không được | Đơn Chấm công bù chỉ dành cho hôm nay và ngày đã qua | Ngày tới làm ở ngoài → tạo **phiếu Công tác ngoài** |
+| Chọn ngày đã qua cho **phiếu Công tác ngoài** không được | Ngày đã qua không chấm công lại được nữa | Ngày đó quên chấm công → gửi **đơn Chấm công bù** |
+| Phiếu Công tác ngoài **đã duyệt** mà ngày đó **Vắng** | Bạn chỉ chấm một đầu (vào hoặc ra), hoặc không chấm lần nào | Gửi **đơn Chấm công bù** cho ngày đó |
+| Gửi đơn Chấm công bù báo **trùng ngày** | Ngày đó đã có một đơn Chấm công bù / WFH khác đang chờ hoặc đã duyệt | Xem tab **Đơn bù**; đơn cũ không cần nữa thì **thu hồi** rồi gửi lại |
+| Không thấy nút **Thu hồi** | Phiếu đã duyệt xong, đã bị từ chối hoặc đã thu hồi | Phiếu đã duyệt: nhờ người duyệt / HR huỷ |
+| Đơn **Đã duyệt** mà Bảng công chưa thấy dòng **Có mặt** | Danh sách chưa tải lại | Kéo làm mới; vẫn thiếu sau vài phút thì báo HR |
+| Gửi đơn bị chặn vì **quá hạn nộp** / **hết hạn mức** | Ngày đã quá lâu, hoặc tháng đó đã khai đủ suất | Liên hệ HR — HR lập thay được |
+| Không thấy loại **WFH** trong form | Công ty chưa bật WFH | Báo HR ([HR Policy](HR-Policy.html)) |
+
+---
+
+## Câu hỏi thường gặp
+
+**Sáng nay tôi đi tỉnh, nộp phiếu nào?**
+
+Phiếu **Công tác ngoài** cho hôm nay. Rồi nhớ **chấm công vào khi bắt đầu làm** và **chấm công ra khi
+xong việc** ở nơi đang đứng — công tính theo hai lần chấm đó.
+
+**Phiếu Công tác ngoài đã được duyệt, sao ngày đó vẫn vắng?**
+
+Phiếu chỉ cho phép chấm ở ngoài, không cấp công. Ngày đó bạn thiếu lần chấm vào hoặc ra (hoặc cả hai).
+Gửi **đơn Chấm công bù** cho ngày đó.
+
+**Chưa duyệt phiếu mà tôi chấm công ở ngoài thì có được không?**
+
+Được — chấm ngay khi đã gửi phiếu. Nhưng các lần chấm đó chỉ được tính khi phiếu được duyệt xong; phiếu
+bị từ chối thì không được tính.
+
+**Tôi lỡ gửi đơn Chấm công bù cho ngày mai, giờ sửa sao?**
+
+Ứng dụng không cho chọn ngày tới cho đơn Chấm công bù. Nếu bạn dùng bản ứng dụng cũ (chỉ có một loại
+"Chấm công bù / Công tác"), đơn gửi cho ngày tới được hệ thống **tự chuyển thành phiếu Công tác ngoài**.
+
+**Thu hồi rồi có gửi lại được không?**
+
+Được — tạo phiếu / đơn mới cho ngày đó. Phiếu đã thu hồi vẫn nằm ở nhóm **Đã hủy** để tra lại.
 
 ---
 
 ## Liên quan
-- 🗺️ [Hành trình một Đề xuất chấm công bù](Hanh-Trinh-Cham-Cong-Bu.html) — toàn cảnh, theo chân 1 đề xuất
-- 🔧 [KTV hiện trường: Chấm công ngoài VP](Guide-KTV-ChamCong.html) — bản riêng cho kỹ thuật viên (OUT tự do + đề xuất ngày đi thẳng hiện trường)
+- 🗺️ [Hành trình phiếu Công tác ngoài & đơn Chấm công bù](Hanh-Trinh-Cham-Cong-Bu.html) — theo chân một chuyến công tác quên chấm công ra
+- 🔧 [KTV hiện trường: Chấm công ngoài VP](Guide-KTV-ChamCong.html) — bản riêng cho kỹ thuật viên
 - 👤 [Cài app & Chấm công](Guide-NhanVien-ChamCong.html) — chấm công vào/ra hằng ngày
-- 👤 [Xin nghỉ phép](Guide-NhanVien-NghiPhep.html) · 🗺️ [Hành trình một đơn nghỉ phép](Hanh-Trinh-Nghi-Phep.html)
-- 👔 [Duyệt nghỉ phép & nghỉ bù (Manager + HR)](Duyet-Nghi-Phep.html)
-- 👩‍💼 HR: [Bảng công tháng (COBE HR Attendance Sheet)](Desk-HR-BangCongThang.html) · [Theo dõi & sửa chấm công](Desk-HR-ChamCong.html)
+- ✅ [Duyệt chấm công bù & công tác ngoài](Duyet-Cham-Cong-Bu.html) — phía người duyệt
+- 🆕 [Có gì mới — đợt 12/2026](Cham-Cong-Co-Gi-Moi-12-2026.html)
+- 👩‍💼 HR: [Bảng công tháng (COBE HR Attendance Sheet)](Desk-HR-BangCongThang.html) · [Hạn mức ngày khai bù](Desk-HR-HanMucChamCongBu.html)
 - 🔧 Kỹ thuật: [Attendance Request](HR-Attendance-Request.html) · [HR Policy & Whitelist](HR-Policy.html)

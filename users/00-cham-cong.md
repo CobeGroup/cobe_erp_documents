@@ -26,12 +26,13 @@ has_children: true
 
 ## Vào nhanh theo tình huống
 
+- 🆕 Muốn biết **đợt cập nhật 12/2026 đổi những gì** (phiếu Công tác ngoài tách khỏi Chấm công bù, tab riêng, thu hồi phiếu chưa duyệt) → **[Có gì mới — đợt 12/2026](Cham-Cong-Co-Gi-Moi-12-2026.html)**
 - 🆕 Muốn biết **đợt cập nhật 11/2026 đổi những gì** (đơn chấm công cho hôm nay được tính công, khôi phục đơn đã huỷ) → **[Có gì mới — đợt 11/2026](Cham-Cong-Co-Gi-Moi-11-2026.html)**
 - 🆕 Muốn biết **đợt cập nhật 10/2026 đổi những gì** (ứng trước Nghỉ bù, quyết toán cuối năm, chốt đơn nghỉ) → **[Có gì mới — đợt 10/2026](Cham-Cong-Co-Gi-Moi-10-2026.html)**
 - 🆕 Muốn biết **đợt cập nhật 09/2026 đổi những gì** → **[Có gì mới — đợt 09/2026](Cham-Cong-Co-Gi-Moi-09-2026.html)**
 - 📱 Mới vào công ty, cần chấm công → **[Cài app & Chấm công](Guide-NhanVien-ChamCong.html)**
-- 🚗 Đi công tác / KTV làm hiện trường → **[Chấm công ngoài VP](Guide-NhanVien-ChamCongNgoai.html)** · **[KTV hiện trường](Guide-KTV-ChamCong.html)**
-- 🗺️ Muốn hiểu đề xuất chấm công bù được duyệt thế nào → **[Hành trình một Đề xuất chấm công bù](Hanh-Trinh-Cham-Cong-Bu.html)**
+- 🚗 Đi công tác / KTV làm hiện trường / quên chấm công → **[Phiếu Công tác ngoài & Đơn Chấm công bù](Guide-NhanVien-ChamCongNgoai.html)** · **[KTV hiện trường](Guide-KTV-ChamCong.html)**
+- 🗺️ Muốn hiểu phiếu Công tác ngoài và đơn Chấm công bù được duyệt thế nào → **[Hành trình một chuyến công tác](Hanh-Trinh-Cham-Cong-Bu.html)**
 - 🌴 Muốn xin nghỉ / nghỉ bù → **[Xin nghỉ phép & nghỉ bù](Guide-NhanVien-NghiPhep.html)**
 - 🗺️ Muốn hiểu đơn nghỉ được duyệt thế nào → **[Hành trình một đơn nghỉ phép](Hanh-Trinh-Nghi-Phep.html)**
 - ⏱️ Làm thêm giờ, đổi tiền/nghỉ bù → **[Hành trình một phiếu Làm thêm giờ](Hanh-Trinh-OT.html)** · **[Hành trình một ngày Nghỉ bù](Hanh-Trinh-Nghi-Bu.html)**

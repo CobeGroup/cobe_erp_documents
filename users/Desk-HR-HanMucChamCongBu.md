@@ -82,7 +82,7 @@ Dòng mới thay dòng cũ, **không cần xoá dòng cũ** — giữ lại là 
 | Tiêu chí | Giá trị |
 |---|---|
 | Đơn vị | **Số NGÀY**, không phải số đơn. Một đơn phủ ba ngày thì tiêu ba suất |
-| Loại đơn | Tính riêng từng loại: **Chấm công bù / Công tác** (*On Duty*) và **Làm việc tại nhà** (*Work From Home*) |
+| Loại đơn | Tính riêng từng loại: **Chấm công bù** (*On Duty*) và **Làm việc tại nhà** (*Work From Home*). Phiếu **Công tác ngoài** (*Off-site Work*) **không** có hạn mức — nó không cấp công |
 | Ngày nào bị đếm | **Mọi ngày trong đơn**, đã qua hay chưa (từ 23/09/2026). Bộ phận cần khai liên tục thì khai dòng **0 = không giới hạn** cho bộ phận đó |
 | Trạng thái | **Đang chờ duyệt và đã duyệt** đều đếm — không đếm đơn chờ thì nộp một lúc mười đơn nháp là lách xong |
 | Thuộc tháng nào | **Mỗi ngày tính vào tháng của chính nó.** Đơn vắt qua hai tháng thì mỗi tháng xét theo hạn mức của tháng đó |
@@ -106,7 +106,7 @@ chỗ với các luật chấm công khác của công ty đó.
 | Ô trong dòng | Cách điền |
 |---|---|
 | Hiệu lực từ ngày | Ngày đầu tiên dòng này áp dụng. **Bắt buộc** |
-| Loại đơn | **On Duty** (Chấm công bù / Công tác) hoặc **Work From Home** (Làm việc tại nhà). **Bắt buộc**, mỗi loại một dòng riêng |
+| Loại đơn | **On Duty** (Chấm công bù) hoặc **Work From Home** (Làm việc tại nhà). **Bắt buộc**, mỗi loại một dòng riêng |
 | Bộ phận | Để trống = mọi bộ phận. Điền để đặt hạn mức riêng cho một bộ phận |
 | Nhân viên | Để trống = mọi nhân viên. Điền để đặt ngoại lệ cho một người |
 | Số ngày tối đa mỗi tháng | Số **ngày**. **0 = không giới hạn** |
@@ -184,11 +184,12 @@ Nộp quá hạn mức thì đơn bị chặn lúc gửi:
 > Hạn mức Chấm công bù tháng 10/2026 là 5 ngày. Tháng đó bạn đã xin 4 ngày (tính cả đơn đang
 > chờ duyệt), đơn này xin thêm 2 ngày. Cần thêm thì liên hệ HR.
 
-> ℹ️ **Đơn nộp trước cho ngày tới còn một phanh thứ hai.** Ngoài hạn mức, ngày đó chỉ có
-> công khi nhân viên **thật sự chấm công ít nhất một lần**; không chấm lần nào thì hệ thống gỡ
-> ngày công vào sáng hôm sau, huỷ đơn và báo cho nhân viên. Đơn cho **hôm nay** hoặc ngày đã qua
-> thì chỉ có hạn mức và hạn nộp là phanh (từ 03/11/2026) — xem
-> [Hành trình một Đề xuất chấm công bù](Hanh-Trinh-Cham-Cong-Bu.html).
+> ℹ️ **Ngày tới làm ở ngoài văn phòng thì không tốn suất.** Từ đợt 12/2026, việc xin chấm công ở
+> ngoài cho hôm nay / ngày tới là **phiếu Công tác ngoài** — không cấp công nên không có hạn mức; công
+> ngày đó tính theo giờ chấm thật. Đơn Chấm công bù chỉ còn cho hôm nay / ngày đã qua. Bộ phận trước đây
+> được khai **0 = không giới hạn** chỉ vì phải xin chấm công ngoài văn phòng gần như hằng ngày (kỹ thuật
+> viên hiện trường) nên được xem lại dòng đó — xem
+> [Hành trình phiếu Công tác ngoài & đơn Chấm công bù](Hanh-Trinh-Cham-Cong-Bu.html).
 
 **Được miễn hạn mức:** HR Manager, HR User, System Manager — nhưng **chỉ khi lập đơn cho
 người khác**. Đây là van xả khi nhân viên hết suất mà lý do chính đáng, và nó đòi phải có

@@ -1,11 +1,12 @@
-/* shoot_dexuat.js — chụp ảnh GUIDE màn "Đề xuất chấm công bù / Công tác" (tab Bảng công)
+/* shoot_dexuat.js — chụp ảnh GUIDE màn "Đề xuất chấm công bù" (tab Bảng công)
    từ APP THẬT (render React + mock API + freeze giờ).
    Chạy: node help/cobe_erp_documents/_tools/shoot_dexuat.js
    UI đổi → build lại PWA rồi chạy lại. */
 const { chromium } = require('/home/Volumes/ws/thegioidiengiai.com/dev/erps/v3/cobe.cc/apps/wiki/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = '/home/Volumes/ws/thegioidiengiai.com/dev/erps/v3/cobe.cc';
-const PUBLIC = ROOT + '/apps/hr_for_cobegroup/hr_for_cobegroup/public';
+// PWA_PUBLIC=<thư mục public> để chụp từ một bản PWA khác (vd bản đúng commit).
+const PUBLIC = process.env.PWA_PUBLIC || ROOT + '/apps/hr_for_cobegroup/hr_for_cobegroup/public';
 const OUT = ROOT + '/help/cobe_erp_documents/users/images/guide/dexuat';
 const indexHtml = fs.readFileSync(PUBLIC + '/attendance-pwa/index.html', 'utf8');
 const api = (m) => ({ status:200, contentType:'application/json', body: JSON.stringify({ message:m }) });
@@ -17,14 +18,15 @@ const INFO = { employee_name:'Nguyễn Văn A', employee_id:'HR-EMP-001', next_l
 
 // Vài ngày công đã có (nền cho danh sách Bảng công)
 const REC = (d, h, i, o) => ({ name:'ATT-'+d, attendance_date:d, status:'Present', working_hours:h,
-  hr_warning_type:null, in_time:d+' '+i, out_time:d+' '+o, late_entry:0, early_exit:0, shift:'Hành chính' });
-const BASE_RECS = [ REC('2026-06-27', 8.2, '08:01:00', '17:12:00'), REC('2026-06-26', 8.0, '07:58:00', '17:05:00') ];
+  hr_warning_type:null, in_time:d+' '+i, out_time: o ? d+' '+o : null, late_entry:0, early_exit:0, shift:'Hành chính' });
+const BASE_RECS = [ REC('2026-12-05', 8.2, '08:01:00', '17:12:00'), REC('2026-12-04', 8.0, '07:58:00', '17:05:00') ];
 
-// Đơn đề xuất Chờ duyệt (On Duty = chấm công bù / công tác)
-const PENDING_REQ = { name:'HR-ATT-2026-00031', from_date:'2026-06-30', to_date:'2026-06-30', reason:'On Duty',
-  explanation:'Đi công tác Quận 1 gặp khách hàng ABC', work_location_label:'', half_day:0, status:'Pending' };
-// Sau khi duyệt: ngày công tác thành 1 dòng công "Có mặt"
-const APPROVED_REC = REC('2026-06-30', 8.0, '08:30:00', '17:30:00');
+// Đơn Chấm công bù Chờ duyệt (On Duty): đi công tác Long An có phiếu Công tác ngoài, quẹt vào ở đó
+// nhưng quên quẹt ra — khai bù cho chính ngày đó.
+const PENDING_REQ = { name:'HR-ARQ-26-12-00045', from_date:'2026-12-08', to_date:'2026-12-08', reason:'On Duty',
+  explanation:'Đi công tác Long An, quên chấm công ra lúc về', work_location_label:'', half_day:0, status:'Pending' };
+// Sau khi duyệt: ngày đó thành 1 dòng công "Có mặt", đủ giờ ca, giữ giờ vào đã quẹt
+const APPROVED_REC = REC('2026-12-08', 8.0, '07:55:00', null);
 
 const M = (recs, reqs) => ({
   'attendance.get_attendance_info': INFO,
@@ -38,7 +40,7 @@ const screens = [
   { name:'01-fab', mocks: M(BASE_RECS, []) },
   // 2) Mở modal "Đề xuất chấm công" + điền lý do
   { name:'02-form', mocks: M(BASE_RECS, []), openForm:true,
-    fillReason:'Đi công tác Quận 1 gặp khách hàng ABC — về thẳng nhà, không ghé VP.' },
+    fillReason:'Đi công tác Long An có phiếu Công tác ngoài, đã chấm công vào ở đó nhưng quên chấm công ra lúc 17:30.' },
   // 3) Đơn vừa gửi — trạng thái Chờ duyệt trên danh sách
   { name:'03-pending', mocks: M(BASE_RECS, [PENDING_REQ]) },
   // 4) Sau khi quản lý duyệt — ngày đó thành "Có mặt"
@@ -54,7 +56,7 @@ const screens = [
       try{ localStorage.setItem('mw_guide_seen_v1','1');
         sessionStorage.setItem('attendance_active_tab','attendance'); }catch(e){} }, BOOT);
     const page = await ctx.newPage();
-    await page.clock.install({ time: new Date('2026-06-30T09:00:00') });
+    await page.clock.install({ time: new Date('2026-12-08T18:30:00') });
     await page.route('**/*', async (route) => {
       const u = new URL(route.request().url()); const p = u.pathname;
       if (u.hostname==='localhost') {

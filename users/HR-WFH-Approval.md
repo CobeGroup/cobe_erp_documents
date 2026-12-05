@@ -39,7 +39,7 @@ Khi công ty có policy WFH/công tác và muốn track rõ ràng ngày nào nh�
 
 Nhân viên đăng ký qua PWA → mở form **"Đề xuất"** → chọn loại **WFH**:
 
-1. Mở form **Đề xuất** (FAB tab **Bảng công**, hoặc link "Đề xuất chấm công bù" dưới nút chấm công tab **Chấm công**) → chọn **WFH** (chỉ hiện khi bật `enable_wfh_mode`)
+1. Mở form **Đề xuất** (FAB tab **Bảng công** hoặc tab **Đơn bù**) → chọn **WFH** (chỉ hiện khi bật `enable_wfh_mode`)
 2. Chọn **ngày** WFH + nhập **địa điểm** (nhãn) + **lý do**
 3. Submit → app gọi `api.attendance_request.create_attendance_request` (reason=Work From Home):
    - Tạo Attendance Request 1 ngày (`from_date = to_date = ngày chọn`), `reason = "Work From Home"`, `docstatus = 0`
@@ -134,5 +134,5 @@ Check-in WFH (GPS + selfie) **vẫn là phần custom của app** (xem `api.atte
 ## Liên quan
 
 - [HR Policy](HR-Policy.html) — cấu hình selfie capture
-- [Attendance Request](HR-Attendance-Request.html) — chấm công bù / công tác (cùng cơ chế duyệt)
+- [Attendance Request](HR-Attendance-Request.html) — chấm công bù / công tác ngoài (cùng cơ chế duyệt, cùng nút thu hồi)
 - [Tổng quan & Setup](Cham-Cong-Tong-Quan.html)

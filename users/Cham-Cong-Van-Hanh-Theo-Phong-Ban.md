@@ -172,7 +172,7 @@ check-in không thành Attendance → **báo cáo tháng (§6) trống**.
 **Đặc điểm:** KTV đi hiện trường khách → **whitelist** (bỏ GPS) + dùng app **FSM** cho lịch/công việc.
 
 1. **Tạo Employee** như §2 (Department = Bảo dưỡng/Kỹ thuật, set `leave_approver`).
-   ⚠️ KTV tạo đơn **chấm công bù / công tác** thường xuyên → nhớ gán thêm **`shift_request_approver`**
+   ⚠️ KTV tạo **phiếu Công tác ngoài / đơn chấm công bù** thường xuyên → nhớ gán thêm **`shift_request_approver`**
    (field Employee hoặc bảng của Department) — khe duyệt AR **tách khỏi leave_approver**; người duyệt
    cần role **Leave Approver**, thêm **Attendance Request Approver** để duyệt xong đơn chấm công bù (§1.3). Xem [Cấp phép & gán người duyệt → B2](Desk-HR-CapPhep.html).
    ⚠️ KTV đi hiện trường **vẫn cần `Default Shift`** thì check-in mới sinh Attendance — có thể
@@ -204,9 +204,10 @@ không cần role này (duyệt chỉ ghi trạng thái). Hai khe người duy�
 **Cách 1 — trên điện thoại (my-workspace → tab "Cần duyệt"):**
 - **Nghỉ phép** (đơn ở trạng thái *Pending Manager*): bấm đơn → **"Duyệt (Trưởng bộ phận)"**
   → đơn chuyển sang *Manager Approved* (chờ HR submit). Hoặc **"Từ chối"**.
-- **Chấm công bù / Công tác / WFH** (Attendance Request): bấm → **"Duyệt"** hoặc **"Từ chối"** (đang
-  duyệt 1 bước — bật 2 cấp thì đi như nghỉ phép, xem §1.4). Duyệt xong, HRMS tự tạo bản ghi
-  Attendance (Present / WFH) cho ngày đó.
+- **Chấm công bù / Công tác ngoài / WFH** (Attendance Request): bấm → **"Duyệt (Trưởng bộ phận)"**
+  hoặc **"Từ chối"** — đang duyệt 2 cấp, HR duyệt bước cuối như nghỉ phép (xem §1.4). Duyệt xong bước
+  HR: Chấm công bù / WFH → HRMS tự tạo bản ghi Attendance (Present / WFH); Công tác ngoài → không tạo,
+  công tính theo giờ chấm thật của nhân viên.
 
 **Cách 2 — trên Desk:** mở doctype tương ứng (Leave Application / Attendance Request) và thao tác workflow.
 

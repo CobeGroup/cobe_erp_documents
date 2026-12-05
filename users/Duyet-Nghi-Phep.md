@@ -134,19 +134,22 @@ cùng phòng) + nhập **lý do** (tuỳ chọn) → **Chuyển**.
 > Người nhận thấy đơn trong inbox của họ kèm nhãn **"Chuyển từ …"**. Khi đơn lên cấp tiếp theo
 > (Manager → HR), thông tin chuyển duyệt được **reset**.
 
-### A.5 — Chấm công bù / WFH (hiện 1 bước)
+### A.5 — Chấm công bù / Công tác ngoài / WFH (2 cấp)
 
-Đơn **Làm tại nhà (WFH)** và **chấm công bù / On Duty** là **Attendance Request**, hiện chung inbox
-với nhãn **"Chấm công bù"**. Loại này **hiện duyệt 1 bước**:
+Đơn **Chấm công bù** (*On Duty*), phiếu **Công tác ngoài** (*Off-site Work*) và đơn **Làm tại nhà (WFH)**
+là **Attendance Request**, hiện chung inbox với nhãn **"Chấm công bù"** (dòng mô tả ghi đúng loại). Loại
+này **đang duyệt 2 cấp** — trưởng bộ phận rồi HR:
 
 <img src="images/guide/duyet/05-attendance.png" width="260" alt="Chi tiết Chấm công bù — nút Duyệt / Hủy">
 
-- **Duyệt** → hệ thống **tự tạo Attendance** cho ngày đó (Work From Home / Present / Half Day).
+- **Duyệt (Trưởng bộ phận)** → đơn lên HR; **Duyệt (HR)** → có hiệu lực: Chấm công bù / WFH thì hệ
+  thống **tự tạo Attendance** (Present / Half Day / Work From Home); phiếu Công tác ngoài **không** tạo
+  công — chỉ cho lần chấm ở ngoài được tính.
 - **Từ chối** → **bắt buộc nhập lý do** (bỏ trống bị chặn) và **lý do gửi cho nhân viên** kèm thông báo.
+- Nhân viên **tự thu hồi** được khi chưa duyệt xong; đơn rời hộp duyệt và người duyệt nhận thông báo.
 
-HR bật được **Duyệt 2 cấp** cho loại này; khi đó nút đổi thành *Duyệt (Trưởng bộ phận)* rồi *Duyệt
-(HR)* như nghỉ phép, chỉ không có chuyển duyệt. Chi tiết và cách bật:
-[Duyệt chấm công bù](Duyet-Cham-Cong-Bu.html).
+Không có chuyển duyệt như nghỉ phép. HR chuyển được về duyệt 1 bước. Chi tiết:
+[Duyệt chấm công bù & công tác ngoài](Duyet-Cham-Cong-Bu.html).
 
 > 👥 **Người duyệt loại này KHÁC người duyệt nghỉ phép.** Đơn chấm công bù/WFH về
 > **Shift Request Approver** (gán trên Employee hoặc Department) — tách khỏi **Leave Approver**.

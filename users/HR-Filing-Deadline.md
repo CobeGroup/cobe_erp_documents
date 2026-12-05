@@ -187,7 +187,7 @@ bước Submit.
 | Ô trong dòng | Ý nghĩa |
 |---|---|
 | **Hiệu lực từ ngày** | Áp cho các **ngày** từ ngày này trở đi. Bắt buộc |
-| **Loại đơn** | `On Duty` (*Chấm công bù / Công tác*) hoặc `Work From Home`. **Mỗi loại một dòng riêng**; loại chưa có dòng nào = loại đó không giới hạn |
+| **Loại đơn** | `On Duty` (*Chấm công bù*) hoặc `Work From Home`. **Mỗi loại một dòng riêng**; loại chưa có dòng nào = loại đó không giới hạn. `Off-site Work` (*Công tác ngoài*) không có hạn mức |
 | **Bộ phận** | Để trống = mọi bộ phận |
 | **Nhân viên** | Để trống = mọi nhân viên. Điền để đặt ngoại lệ đích danh |
 | **Số ngày tối đa mỗi tháng** | Số **ngày** khai bù trong một tháng dương lịch. **0 = không giới hạn** |

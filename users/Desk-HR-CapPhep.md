@@ -150,7 +150,7 @@ Chuỗi ưu tiên: **Employee.leave_approver** (đặt riêng) → fallback **ng
 ## B2. Gán người duyệt CHẤM CÔNG BÙ (Shift Request Approver)
 {: #shift-request-approver }
 
-Đơn **chấm công bù / công tác / WFH** (Attendance Request) **không dùng Leave Approver** — nó về khe
+Đơn **chấm công bù / công tác ngoài / WFH** (Attendance Request) **không dùng Leave Approver** — nó về khe
 **Shift Request Approver**, gán tương tự nhưng luật hơi khác:
 
 1. **Theo phòng:** Department → bảng **Shift Request Approver** → thêm user. Khác Leave: **mọi dòng
