@@ -31,14 +31,14 @@ const P_HR = { name:'HR-ARQ-26-12-00038', from_date:'2026-12-07', to_date:'2026-
 const P_DONE = { name:'HR-ARQ-26-12-00027', from_date:'2026-12-03', to_date:'2026-12-03', reason:OFF,
   explanation:'Bảo trì máy ở Đồng Nai', work_location_label:'', half_day:0, status:'Approved',
   trail:[ step('approve', 'Quản lý', 'Trần Thị Bình', '2026-12-02 16:10:00'), step('approve', 'HR', 'Lê Thị Hoa', '2026-12-02 17:05:00') ] };
-// Một đơn chấm công bù để thấy tab Đơn bù không lẫn với tab Công tác ngoài
+// Một đơn chấm công bù để thấy tab Đơn bù không lẫn với tab C.tác ngoài
 const MAKEUP = { name:'HR-ARQ-26-12-00030', from_date:'2026-12-04', to_date:'2026-12-04', reason:'On Duty',
   explanation:'Quên chấm công ra vì điện thoại hết pin', work_location_label:'', half_day:0, status:'Pending', trail:[] };
 
 const screens = [
   // 1) Màn Chấm công: dòng mở phiếu Công tác ngoài dưới nút chấm công
   { name:'01-checkin-link', tab:'checkin', reqs:() => [] },
-  // 2) Tab Công tác ngoài: các phiếu theo trạng thái
+  // 2) Tab C.tác ngoài: các phiếu theo trạng thái
   { name:'02-tab', tab:'offsite', reqs:() => [P_PENDING, P_HR, MAKEUP] },
   // 3) Form phiếu Công tác ngoài (mở từ nút Tạo phiếu của tab)
   { name:'03-form', tab:'offsite', reqs:() => [P_HR, P_DONE], openForm:true,

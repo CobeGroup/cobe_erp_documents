@@ -74,7 +74,7 @@ s = head(W, H, "Chọn phiếu nào: Công tác ngoài hay Chấm công bù",
 s += f'  <text x="15" y="30" class="lab" fill="{PAL["purple"][2]}">LÀM VIỆC Ở NGOÀI VĂN PHÒNG</text>\n'
 y1 = 42
 s += box(XS[0], y1, BW, BH, "purple", [("t1", "Hôm nay hoặc ngày tới"), ("t2", "làm việc ngoài văn phòng"), ("t3", "đi tỉnh · gặp khách · hiện trường")], G + "#cong-tac-ngoai")
-s += box(XS[1], y1, BW, BH, "purple", [("t1", "Tạo phiếu Công tác ngoài"), ("t2", "tab Công tác ngoài"), ("t3", "Off-site Work · không hạn mức")], G + "#tao-phieu-cong-tac-ngoai")
+s += box(XS[1], y1, BW, BH, "purple", [("t1", "Tạo phiếu Công tác ngoài"), ("t2", "tab C.tác ngoài"), ("t3", "Off-site Work · không hạn mức")], G + "#tao-phieu-cong-tac-ngoai")
 s += box(XS[2], y1, BW, BH, "purple", [("t1", "Chấm công vào và ra"), ("t2", "tại nơi làm việc"), ("t3", "được ngay, kể cả khi chờ duyệt")], G + "#cong-tinh-the-nao")
 s += box(XS[3], y1, BW, BH, "green", [("t1", "Công theo giờ quẹt thật"), ("t2", "khi phiếu được duyệt"), ("t3", "thiếu một đầu = 0 giờ = vắng")], G + "#cong-tinh-the-nao")
 for i in range(3):
@@ -105,7 +105,7 @@ s = head(W, H, "Hành trình: đi công tác Long An, quên chấm công ra, kha
          "duyệt hai cấp xong ngày đó có mặt, đủ giờ ca.")
 y1, y2 = 40, 190
 s += f'  <text x="15" y="26" class="lab" fill="{PAL["purple"][2]}">PHIẾU CÔNG TÁC NGOÀI — MỞ QUYỀN CHẤM CÔNG Ở NGOÀI</text>\n'
-s += box(XS[0], y1, BW, BH, "purple", [("t1", "① 07/12 · Tạo phiếu Công tác ngoài"), ("t2", "cho ngày 08/12, đi Long An"), ("t3", "tab Công tác ngoài → Tạo phiếu")], J + "#tao-phieu")
+s += box(XS[0], y1, BW, BH, "purple", [("t1", "① 07/12 · Tạo phiếu Công tác ngoài"), ("t2", "cho ngày 08/12, đi Long An"), ("t3", "tab C.tác ngoài → Tạo phiếu")], J + "#tao-phieu")
 s += box(XS[1], y1, BW, BH, "purple", [("t1", "② Phiếu được duyệt 2 cấp"), ("t2", "trưởng bộ phận → HR"), ("t3", "chưa duyệt vẫn chấm ngoài được")], J + "#duyet-phieu")
 s += box(XS[2], y1, BW, BH, "purple", [("t1", "③ 08/12 · Chấm công vào ở Long An"), ("t2", "07:55 — quên chấm công ra"), ("t3", "chỉ có giờ vào")], J + "#cham-cong-ngoai")
 s += arrow(XS[0] + BW + 2, y1 + BH / 2, XS[1] - 4, y1 + BH / 2)

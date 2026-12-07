@@ -25,7 +25,7 @@ Phiếu đi công tác tách khỏi đơn chấm công bù: phiếu Công tác n
 | # | Thay đổi | Ai thấy khác biệt | Đọc thêm |
 |---|---|---|---|
 | ① | Có loại phiếu mới **Công tác ngoài** (`Off-site Work`): chỉ **cho phép chấm công ở ngoài văn phòng** cho hôm nay / ngày tới, **không tự cấp công** — công tính theo giờ chấm vào / ra thật. **Chấm công bù** (`On Duty`) chỉ còn dành cho hôm nay / ngày đã qua bị quên chấm công | Nhân viên đi công tác, KTV hiện trường, người duyệt | Mục ① · [Phiếu Công tác ngoài & Đơn Chấm công bù](Guide-NhanVien-ChamCongNgoai.html) |
-| ② | Phiếu Công tác ngoài nằm ở **tab riêng "Công tác ngoài"** trên màn Chấm công; tab **Đơn bù** chỉ còn Chấm công bù và WFH | Mọi nhân viên | Mục ② |
+| ② | Phiếu Công tác ngoài nằm ở **tab riêng "C.tác ngoài"** trên màn Chấm công; tab **Đơn bù** chỉ còn Chấm công bù và WFH | Mọi nhân viên | Mục ② |
 | ③ | Nhân viên **tự thu hồi** phiếu Công tác ngoài, đơn Chấm công bù, đơn WFH khi **chưa duyệt xong** — như đơn nghỉ phép và đơn làm thêm | Mọi nhân viên, người duyệt | Mục ③ · [Thu hồi](Guide-NhanVien-ChamCongNgoai.html#thu-hoi) |
 
 ---
@@ -59,18 +59,19 @@ ngày tới thì hệ thống tự ghi thành **phiếu Công tác ngoài**.
 
 ---
 
-## ② Tab riêng "Công tác ngoài"
+## ② Tab riêng "C.tác ngoài"
 
-Màn **Chấm công** có thêm tab **Công tác ngoài**, cạnh *Chấm công · Bảng công · Đơn bù*:
+Màn **Chấm công** có thêm tab **C.tác ngoài** (viết tắt của *Công tác ngoài*, cho vừa thanh tab trên
+điện thoại), cạnh *Chấm công · Bảng công · Đơn bù*:
 
-<img src="images/guide/offsite/02-tab.png" width="260" alt="Tab Công tác ngoài — các phiếu theo trạng thái">
+<img src="images/guide/offsite/02-tab.png" width="260" alt="Tab C.tác ngoài — các phiếu theo trạng thái">
 
 - Chia **4 nhóm** như tab Đơn bù: *Chờ duyệt · Đã duyệt · Từ chối · Đã hủy*; ba nhóm sau có ô chọn
   khoảng ngày riêng.
 - Nút **Tạo phiếu** mở form chỉ có loại Công tác ngoài. Dòng **"Đi công tác / làm ngoài? Tạo phiếu Công
   tác ngoài"** dưới nút chấm công, và hộp thoại *Ngoài vùng văn phòng*, cũng mở đúng form này.
 - Bấm thông báo về một phiếu Công tác ngoài thì mở thẳng tab này.
-- Trên điện thoại màn hẹp, tab có thể khuất cuối thanh tab: bấm **···** hoặc vuốt thanh tab sang trái.
+- Bốn tab nằm vừa **một hàng** trên điện thoại, kể cả máy màn nhỏ (tên tab không kèm biểu tượng).
 
 Nút **Đề xuất** ở tab **Đơn bù** giờ chỉ có **Chấm công bù** và **WFH**. Nút **Đề xuất** ở tab **Bảng
 công** vẫn chọn được cả ba loại.

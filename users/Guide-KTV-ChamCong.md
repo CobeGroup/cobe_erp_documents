@@ -105,8 +105,8 @@ Có **3 lối vào** cùng mở 1 form:
 
 - **Tab Chấm công** (nhanh nhất): dòng **"Đi công tác / làm ngoài? Tạo phiếu Công tác ngoài"** dưới nút
   chấm công. Bấm Check-in mà bị chặn *"Ngoài vùng văn phòng"* thì app cũng hỏi luôn → bấm **Tạo đề xuất**.
-- **Tab Công tác ngoài** → nút tròn **Tạo phiếu** góc dưới phải. Màn hẹp thì tab này có thể khuất cuối
-  thanh tab: bấm **···** hoặc vuốt thanh tab sang trái.
+- **Tab C.tác ngoài** → nút tròn **Tạo phiếu** góc dưới phải (tab cuối của thanh tab; *C.tác ngoài* là
+  viết tắt của *Công tác ngoài*).
 
    <img src="images/guide/offsite/01-checkin-link.png" width="240" alt="Tab Chấm công — dòng Tạo phiếu Công tác ngoài">
 
@@ -118,7 +118,7 @@ Có **3 lối vào** cùng mở 1 form:
   **hôm nay trở đi**.
 - **Lý do:** ghi rõ job — vd *"Bảo dưỡng máy nén khách ABC, Long An — đi thẳng từ nhà"*.
 
-Bấm **Gửi đề xuất**. Phiếu hiện ở tab **Công tác ngoài → Chờ duyệt**.
+Bấm **Gửi đề xuất**. Phiếu hiện ở tab **C.tác ngoài → Chờ duyệt**.
 
 ### Bước 2 — Chấm công vào và ra tại hiện trường (được ngay, không cần chờ duyệt)
 
@@ -211,7 +211,7 @@ my-workspace, bấm **Duyệt** hoặc **Từ chối**. Phiếu chỉ có hiệu
 | Phiếu duyệt rồi mà ngày đó **vắng** | Ngày đó thiếu lần chấm vào hoặc ra (hoặc không chấm lần nào) — gửi **đơn Chấm công bù** cho ngày đó |
 | Đơn Chấm công bù duyệt rồi mà Bảng công chưa thấy dòng **Có mặt** | Kéo làm mới danh sách; nếu vẫn thiếu sau vài phút → báo HR |
 | Hôm nay **quên chấm công** (hết pin, mất sóng…) | Còn chấm được thì chấm ngay. Không chấm được thì gửi **đơn Chấm công bù** cho hôm nay (hoặc từ hôm sau) — duyệt là có công, tính vào hạn mức tháng — xem [Quên chấm công hôm nay](Guide-NhanVien-ChamCongNgoai.html#quen-cham-cong-hom-nay) |
-| Không thấy tab **Công tác ngoài** | Bấm **···** cuối thanh tab hoặc vuốt thanh tab; vẫn không có thì đóng hẳn app và mở lại để tải bản mới |
+| Không thấy tab **C.tác ngoài** | App còn bản cũ: đóng hẳn app và mở lại để tải bản mới |
 
 ---
 

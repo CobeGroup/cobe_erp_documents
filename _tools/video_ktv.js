@@ -64,7 +64,7 @@ const segments = [
       await page.getByRole('button', { name:'Check-in', exact:true }).click();
       await page.waitForTimeout(4500);                                  // hộp "Ngoài vùng văn phòng" mời tạo phiếu
     } },
-  // Ngày đi thẳng hiện trường: tab Công tác ngoài → Tạo phiếu (phiếu chỉ mở quyền chấm công ngoài VP)
+  // Ngày đi thẳng hiện trường: tab C.tác ngoài → Tạo phiếu (phiếu chỉ mở quyền chấm công ngoài VP)
   { name:'seg4', tab:'offsite', geo:FIELD, clock:'2026-06-30T20:00:00',
     state: { next:'IN', rows:[], recs:[], reqs:[] },
     checkin(){ return { success:false }; },

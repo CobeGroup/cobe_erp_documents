@@ -22,7 +22,7 @@ nav_order: 7
 > chấm công lần nào. Hằng số + nhãn ở `attendance/request_reasons.py`.
 >
 > Form trên PWA (component `AttendanceRequestModal`) mở từ: FAB **"Đề xuất"** tab **Bảng công** / tab
-> **Đơn bù** (Chấm công bù, WFH); FAB **"Tạo phiếu"** tab **Công tác ngoài**, link **"Đi công tác / làm
+> **Đơn bù** (Chấm công bù, WFH); FAB **"Tạo phiếu"** tab **C.tác ngoài**, link **"Đi công tác / làm
 > ngoài? Tạo phiếu Công tác ngoài"** dưới nút chấm công, hộp thoại **"Ngoài vùng văn phòng"** khi check-in
 > bị chặn `OUT_OF_RANGE` (chỉ loại Công tác ngoài). Duyệt qua tab **"Cần duyệt"** (`api.approval.act`) —
 > **2 cấp** theo cấu hình hiện tại (trưởng bộ phận → HR), chuyển về 1 bước được ở HR Approval Inbox
@@ -45,7 +45,7 @@ Chấm công bù (On Duty) — hôm nay / ngày đã qua
     → HRMS tạo Attendance Present / Half Day
 
 Công tác ngoài (Off-site Work) — hôm nay / ngày tới
-  Tab Công tác ngoài → Tạo phiếu → Attendance Request (docstatus 0)
+  Tab C.tác ngoài → Tạo phiếu → Attendance Request (docstatus 0)
     → NGAY LẬP TỨC: cổng chấm công ngoài văn phòng mở cho các ngày của phiếu
     → trưởng bộ phận duyệt → HR duyệt (submit) → KHÔNG tạo Attendance
     → eligibility mở cờ log Remote-PWA → auto attendance dựng công từ giờ vào/ra thật
@@ -249,7 +249,7 @@ hồi với `status = "Cancelled"` (bundle cũ gặp giá trị lạ là xếp v
 ### Cách NV tạo đơn
 
 1. Chấm công bù / WFH: FAB **"Đề xuất"** (tab Bảng công / tab Đơn bù). Công tác ngoài: FAB **"Tạo phiếu"**
-   tab **Công tác ngoài**, link dưới nút chấm công, hoặc hộp thoại "Ngoài vùng văn phòng"
+   tab **C.tác ngoài**, link dưới nút chấm công, hoặc hộp thoại "Ngoài vùng văn phòng"
 2. Chọn khoảng ngày (`from_date` → `to_date`) — lịch đã khoá phía ngày không hợp lệ của loại — nhập lý do (`explanation`)
 3. (Tùy chọn, không có ở Công tác ngoài) đánh dấu nửa ngày → `half_day`
 4. Gửi → tạo Attendance Request `docstatus = 0`
@@ -387,7 +387,7 @@ Desk → Attendance list → filter `hr_warning_type` để thấy:
 
 ### Case A: NV đi công tác 3 ngày liên tục (T2-T4)
 
-1. Trước chuyến đi, NV tạo **phiếu Công tác ngoài** (tab Công tác ngoài → "Tạo phiếu"):
+1. Trước chuyến đi, NV tạo **phiếu Công tác ngoài** (tab C.tác ngoài → "Tạo phiếu"):
    `from_date = T2`, `to_date = T4`, `reason = Off-site Work`, `explanation = "Công tác Hà Nội gặp khách hàng"`
 2. Ngay khi gửi, cổng chấm công ngoài văn phòng mở cho T2–T4; NV chấm vào / ra ở Hà Nội mỗi ngày
 3. Trưởng bộ phận rồi HR duyệt → phiếu submit, **không** tạo Attendance; log Remote-PWA T2–T4 mở cờ

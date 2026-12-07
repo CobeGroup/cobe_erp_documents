@@ -43,7 +43,7 @@ nav_order: 2.5
 | | Phiếu Công tác ngoài | Đơn Chấm công bù |
 |---|---|---|
 | Dùng khi | **Hôm nay hoặc ngày tới** làm việc ngoài văn phòng | **Hôm nay hoặc ngày đã qua** quên chấm công |
-| Tạo ở đâu | Tab **Công tác ngoài** · dòng *"Tạo phiếu Công tác ngoài"* ở tab Chấm công · hộp thoại *Ngoài vùng văn phòng* | Tab **Đơn bù** hoặc **Bảng công** → nút **Đề xuất** |
+| Tạo ở đâu | Tab **C.tác ngoài** · dòng *"Tạo phiếu Công tác ngoài"* ở tab Chấm công · hộp thoại *Ngoài vùng văn phòng* | Tab **Đơn bù** hoặc **Bảng công** → nút **Đề xuất** |
 | Tác dụng | **Mở quyền chấm công ngoài văn phòng** cho những ngày đó | **Cấp công** cho ngày đó |
 | Duyệt xong thì | Lần chấm công ở ngoài **được tính**; công theo **giờ chấm thật** | Ngày đó **Có mặt**, đủ giờ ca |
 | Hạn mức tháng / hạn nộp | Không | Có |
@@ -54,7 +54,7 @@ nav_order: 2.5
 ## ① Tạo phiếu Công tác ngoài
 {: #tao-phieu }
 
-Chiều **07/12**, anh A mở ứng dụng → màn **Chấm công** → tab **Công tác ngoài** → nút **Tạo phiếu**. Chọn
+Chiều **07/12**, anh A mở ứng dụng → màn **Chấm công** → tab **C.tác ngoài** → nút **Tạo phiếu**. Chọn
 ngày **08/12**, ghi lý do *"Lắp đặt hệ thống lọc cho khách ở Long An, đi thẳng từ nhà"* → **Gửi đề xuất**.
 
 <img src="images/guide/offsite/03-form.png" width="260" alt="Form Phiếu Công tác ngoài — khung cảnh báo, khoảng ngày, lý do">
@@ -62,8 +62,7 @@ ngày **08/12**, ghi lý do *"Lắp đặt hệ thống lọc cho khách ở Lon
 Khung vàng trên form nhắc đúng điều quan trọng nhất: **phiếu này không phải đơn xin công** — ngày đi công
 tác anh A vẫn phải **chấm công vào và ra** như ngày thường.
 
-> 📱 Màn hẹp thì tab **Công tác ngoài** có thể khuất cuối thanh tab: bấm **···** hoặc vuốt thanh tab.
-> Không muốn tìm tab: dòng **"Đi công tác / làm ngoài? Tạo phiếu Công tác ngoài"** ngay dưới nút chấm
+> 📱 Cách nhanh hơn: dòng **"Đi công tác / làm ngoài? Tạo phiếu Công tác ngoài"** ngay dưới nút chấm
 > công cũng mở đúng form này.
 
 ---
@@ -74,7 +73,7 @@ tác anh A vẫn phải **chấm công vào và ra** như ngày thường.
 Trưởng bộ phận của anh A (người duyệt chấm công — `Shift Request Approver`) nhận thông báo, mở tab **Cần
 duyệt** → **Duyệt**. Phiếu chuyển **Chờ HR duyệt**; HR duyệt bước cuối → **Đã duyệt**.
 
-<img src="images/guide/offsite/02-tab.png" width="260" alt="Tab Công tác ngoài — phiếu Chờ duyệt và phiếu Chờ HR duyệt">
+<img src="images/guide/offsite/02-tab.png" width="260" alt="Tab C.tác ngoài — phiếu Chờ duyệt và phiếu Chờ HR duyệt">
 
 > 💡 Anh A **không phải chờ duyệt xong mới chấm công được**: có phiếu (kể cả đang chờ) là ngày đó chấm
 > công ở ngoài được ngay. Nhưng các lần chấm đó **chỉ được tính khi phiếu được duyệt xong**. Phiếu bị từ

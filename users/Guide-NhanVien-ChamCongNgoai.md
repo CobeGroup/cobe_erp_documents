@@ -87,14 +87,13 @@ thẳng tới công trình. Phiếu là **giấy phép chấm công ở ngoài**
 
 **Bước 1 —** Mở form **Phiếu Công tác ngoài** bằng **một trong ba lối**:
 
-- **Tab Công tác ngoài** (màn Chấm công) → nút tròn **Tạo phiếu** góc dưới phải.
+- **Tab C.tác ngoài** (màn Chấm công) → nút tròn **Tạo phiếu** góc dưới phải.
 - **Tab Chấm công** → dòng **"Đi công tác / làm ngoài? Tạo phiếu Công tác ngoài"** dưới nút chấm công.
 - Bấm chấm công mà bị chặn **"Ngoài vùng văn phòng"** → hộp thoại hỏi luôn → bấm **Tạo đề xuất**.
 
 <img src="images/guide/offsite/01-checkin-link.png" width="240" alt="Tab Chấm công — dòng Tạo phiếu Công tác ngoài dưới nút chấm công">
 
-> 📱 Trên điện thoại màn hẹp, tab **Công tác ngoài** có thể nằm khuất ở cuối thanh tab: bấm **···**
-> ở cuối thanh tab, hoặc vuốt thanh tab sang trái.
+> 📱 **C.tác ngoài** là tab cuối của thanh tab, viết tắt của *Công tác ngoài* cho vừa màn điện thoại.
 
 **Bước 2 —** Điền form:
 
@@ -106,9 +105,9 @@ thẳng tới công trình. Phiếu là **giấy phép chấm công ở ngoài**
 - Phiếu này **không có ô Nửa ngày** và **không tính vào hạn mức tháng**.
 
 **Bước 3 —** Bấm **Gửi đề xuất**. Ứng dụng báo *"Đã gửi phiếu. Bạn chấm công ở ngoài được ngay; công chỉ
-được tính khi phiếu được duyệt."* Phiếu hiện ở tab **Công tác ngoài → Chờ duyệt**:
+được tính khi phiếu được duyệt."* Phiếu hiện ở tab **C.tác ngoài → Chờ duyệt**:
 
-<img src="images/guide/offsite/02-tab.png" width="240" alt="Tab Công tác ngoài — phiếu Chờ duyệt và phiếu Chờ HR duyệt">
+<img src="images/guide/offsite/02-tab.png" width="240" alt="Tab C.tác ngoài — phiếu Chờ duyệt và phiếu Chờ HR duyệt">
 
 ### Công được tính thế nào
 {: #cong-tinh-the-nao }
@@ -182,7 +181,7 @@ Gửi rồi mà **không cần nữa** — chuyến công tác bị huỷ, chọ
 hồi** được, không phải nhờ người duyệt từ chối. Áp dụng cho cả **phiếu Công tác ngoài**, **đơn Chấm công
 bù** và **đơn WFH**.
 
-**Bước 1 —** Mở tab **Công tác ngoài** (hoặc **Đơn bù**) → nhóm **Chờ duyệt** → bấm vào phiếu → nút
+**Bước 1 —** Mở tab **C.tác ngoài** (hoặc **Đơn bù**) → nhóm **Chờ duyệt** → bấm vào phiếu → nút
 **Thu hồi**:
 
 <img src="images/guide/offsite/04-detail.png" width="240" alt="Chi tiết phiếu Chờ duyệt — nút Thu hồi">
@@ -208,7 +207,7 @@ Người đang chờ duyệt phiếu nhận thông báo *"Nhân viên đã thu h
 ## E. Trạng thái và tác động lên công
 {: #trang-thai }
 
-Phiếu Công tác ngoài nằm ở tab **Công tác ngoài**; đơn Chấm công bù và WFH nằm ở tab **Đơn bù**. Cả hai
+Phiếu Công tác ngoài nằm ở tab **C.tác ngoài**; đơn Chấm công bù và WFH nằm ở tab **Đơn bù**. Cả hai
 tab chia **4 nhóm** — **Chờ duyệt** · **Đã duyệt** · **Từ chối** · **Đã hủy** — mỗi phiếu ghi **ai đã
 duyệt / từ chối / huỷ / thu hồi, lúc nào**. Nhóm **Chờ duyệt** luôn hiện đủ; ba nhóm còn lại có ô chọn
 **khoảng ngày** riêng.
@@ -248,7 +247,7 @@ Bạn không có trưởng bộ phận nào khác duyệt được (vd bạn là
 | Hiện tượng | Nguyên nhân | Cách gỡ |
 |---|---|---|
 | Đứng ngoài văn phòng, ứng dụng báo **"Ngoài vùng văn phòng"** | Hôm nay chưa có phiếu nào cho phép chấm ở ngoài | Bấm **Tạo đề xuất** ngay trên hộp thoại để tạo phiếu Công tác ngoài, rồi chấm lại |
-| Không thấy tab **Công tác ngoài** | Thanh tab bị khuất trên màn hẹp, hoặc ứng dụng còn bản cũ | Bấm **···** cuối thanh tab / vuốt thanh tab. Vẫn không có thì đóng hẳn ứng dụng và mở lại để tải bản mới |
+| Không thấy tab **C.tác ngoài** | Ứng dụng còn bản cũ | Đóng hẳn ứng dụng và mở lại để tải bản mới |
 | Chọn ngày tới cho đơn **Chấm công bù** không được | Đơn Chấm công bù chỉ dành cho hôm nay và ngày đã qua | Ngày tới làm ở ngoài → tạo **phiếu Công tác ngoài** |
 | Chọn ngày đã qua cho **phiếu Công tác ngoài** không được | Ngày đã qua không chấm công lại được nữa | Ngày đó quên chấm công → gửi **đơn Chấm công bù** |
 | Phiếu Công tác ngoài **đã duyệt** mà ngày đó **Vắng** | Bạn chỉ chấm một đầu (vào hoặc ra), hoặc không chấm lần nào | Gửi **đơn Chấm công bù** cho ngày đó |
