@@ -82,7 +82,7 @@ Dòng mới thay dòng cũ, **không cần xoá dòng cũ** — giữ lại là 
 | Tiêu chí | Giá trị |
 |---|---|
 | Đơn vị | **Số NGÀY**, không phải số đơn. Một đơn phủ ba ngày thì tiêu ba suất |
-| Loại đơn | Tính riêng từng loại: **Chấm công bù** (*On Duty*) và **Làm việc tại nhà** (*Work From Home*). Phiếu **Công tác ngoài** (*Off-site Work*) **không** có hạn mức — nó không cấp công |
+| Loại đơn | Tính riêng từng loại, mỗi loại một sổ: **Chấm công bù** (*On Duty*), **Làm việc tại nhà** (*Work From Home*) và **Công tác ngoài** (*Off-site Work*, từ 05/12/2026). Loại chưa khai dòng nào là không giới hạn |
 | Ngày nào bị đếm | **Mọi ngày trong đơn**, đã qua hay chưa (từ 23/09/2026). Bộ phận cần khai liên tục thì khai dòng **0 = không giới hạn** cho bộ phận đó |
 | Trạng thái | **Đang chờ duyệt và đã duyệt** đều đếm — không đếm đơn chờ thì nộp một lúc mười đơn nháp là lách xong |
 | Thuộc tháng nào | **Mỗi ngày tính vào tháng của chính nó.** Đơn vắt qua hai tháng thì mỗi tháng xét theo hạn mức của tháng đó |
@@ -106,7 +106,7 @@ chỗ với các luật chấm công khác của công ty đó.
 | Ô trong dòng | Cách điền |
 |---|---|
 | Hiệu lực từ ngày | Ngày đầu tiên dòng này áp dụng. **Bắt buộc** |
-| Loại đơn | **On Duty** (Chấm công bù) hoặc **Work From Home** (Làm việc tại nhà). **Bắt buộc**, mỗi loại một dòng riêng |
+| Loại đơn | **On Duty** (Chấm công bù), **Work From Home** (Làm việc tại nhà) hoặc **Off-site Work** (Công tác ngoài). **Bắt buộc**, mỗi loại một dòng riêng |
 | Bộ phận | Để trống = mọi bộ phận. Điền để đặt hạn mức riêng cho một bộ phận |
 | Nhân viên | Để trống = mọi nhân viên. Điền để đặt ngoại lệ cho một người |
 | Số ngày tối đa mỗi tháng | Số **ngày**. **0 = không giới hạn** |
@@ -184,12 +184,15 @@ Nộp quá hạn mức thì đơn bị chặn lúc gửi:
 > Hạn mức Chấm công bù tháng 10/2026 là 5 ngày. Tháng đó bạn đã xin 4 ngày (tính cả đơn đang
 > chờ duyệt), đơn này xin thêm 2 ngày. Cần thêm thì liên hệ HR.
 
-> ℹ️ **Ngày tới làm ở ngoài văn phòng thì không tốn suất.** Từ đợt 12/2026, việc xin chấm công ở
-> ngoài cho hôm nay / ngày tới là **phiếu Công tác ngoài** — không cấp công nên không có hạn mức; công
-> ngày đó tính theo giờ chấm thật. Đơn Chấm công bù chỉ còn cho hôm nay / ngày đã qua. Bộ phận trước đây
-> được khai **0 = không giới hạn** chỉ vì phải xin chấm công ngoài văn phòng gần như hằng ngày (kỹ thuật
-> viên hiện trường) nên được xem lại dòng đó — xem
+> ℹ️ **Ngày tới làm ở ngoài văn phòng không tốn suất Chấm công bù.** Từ đợt 12/2026, việc xin chấm
+> công ở ngoài cho hôm nay / ngày tới là **phiếu Công tác ngoài**, đếm vào **sổ riêng** của loại
+> *Off-site Work* — chỉ giới hạn khi HR khai dòng cho loại này. Đơn Chấm công bù chỉ còn cho hôm nay /
+> ngày đã qua. Bộ phận trước đây được khai **0 = không giới hạn** chỉ vì phải xin chấm công ngoài văn
+> phòng gần như hằng ngày (kỹ thuật viên hiện trường) nên được xem lại dòng đó — xem
 > [Hành trình phiếu Công tác ngoài & đơn Chấm công bù](Hanh-Trinh-Cham-Cong-Bu.html).
+>
+> Ai được tạo phiếu Công tác ngoài và một phiếu dài tối đa mấy ngày thì khai ở section **Phiếu Công
+> tác ngoài** của cùng HR Policy — xem [HR Policy § Phiếu Công tác ngoài](HR-Policy.html#phieu-cong-tac-ngoai).
 
 **Được miễn hạn mức:** HR Manager, HR User, System Manager — nhưng **chỉ khi lập đơn cho
 người khác**. Đây là van xả khi nhân viên hết suất mà lý do chính đáng, và nó đòi phải có
@@ -216,7 +219,8 @@ bị kiểm lại, vì thêm ngày là xin thêm suất.
 | Đặt hạn mức rồi mà đơn WFH vẫn nộp thoải mái | Chưa khai dòng nào cho loại **Work From Home** — mỗi loại một sổ riêng, loại chưa khai là không giới hạn |
 | Cần cho thêm ngày trong tháng này | Nâng số trên bản đang hiệu lực, hoặc khai bản mới hiệu lực từ đầu tháng; hoặc HR lập hộ đơn cho nhân viên đó (vai trò HR được miễn khi lập cho người khác) |
 | Đơn vắt qua hai tháng | Mỗi ngày tính vào **tháng của chính nó**, và mỗi tháng xét theo hạn mức của tháng đó |
-| Kỹ thuật viên báo bị chặn khi xin quẹt ngoài văn phòng | Kiểm dòng **bộ phận** của họ trong bảng: phải có dòng **0 = không giới hạn**. Từ 23/09/2026 đơn xin cho chính hôm nay cũng tiêu suất, nên bộ phận đi hiện trường bắt buộc phải có dòng riêng |
+| Kỹ thuật viên báo bị chặn khi tạo phiếu Công tác ngoài | Báo *hạn mức*: kiểm dòng loại **Off-site Work** cho bộ phận của họ — bộ phận đi hiện trường gần như hằng ngày nên khai **0 = không giới hạn**. Báo *"Bạn chưa được tạo phiếu"*: họ chưa có trong bảng **Ai được tạo phiếu Công tác ngoài**. Báo *"chỉ cho 1 ngày"*: mỗi ngày một phiếu, hoặc nâng **Số ngày tối đa mỗi phiếu** |
+| Lưu HR Policy hiện cảnh báo *"Chưa có dòng hạn mức nào cho loại: Công tác ngoài"* | Chỉ là nhắc, không chặn: loại đó đang không giới hạn. Muốn tắt nhắc mà vẫn không giới hạn thì khai một dòng **Off-site Work** với **0** ngày |
 | Người làm HR tự nộp đơn mà bị chặn | Đúng luật: miễn trừ chỉ áp khi lập đơn **cho người khác**. Nhờ một người HR khác lập hộ |
 | Báo *"Dòng khai cho chính mình"* khi Lưu chính sách | Đúng luật: không ai tự đặt luật chấm công cho mình. Nhờ một người HR khác khai dòng đó, hoặc nhờ System Manager |
 

@@ -17,12 +17,19 @@ const api = (m) => ({ status:200, contentType:'application/json', body: JSON.str
 const BOOT = { frappe_csrf_token:'x', site_name:'cobe.cc', user:'a@tgdg.com', user_fullname:'Nguyễn Văn A',
   employee:'HR-EMP-001', employee_name:'Nguyễn Văn A', user_roles:['Employee'], inbox_access:false, is_technician:false, wiki_url:'' };
 const INFO = { employee_name:'Nguyễn Văn A', employee_id:'HR-EMP-001', next_log_type:'IN', checkins:[],
-  phone_registered:true, wfh_today:{active:false}, feature_flags:{ enable_selfie_capture:false, enable_wfh_mode:false } };
+  phone_registered:true, wfh_today:{active:false}, feature_flags:{ enable_selfie_capture:false, enable_wfh_mode:false },
+  // HR Policy → "Phiếu Công tác ngoài": mặc định 1 ngày mỗi phiếu, nhân viên được tạo phiếu.
+  offsite:{ allowed:true, max_days:1 } };
+// Nhân viên KHÔNG có tên trong bảng "Ai được tạo phiếu Công tác ngoài" của HR Policy.
+const INFO_DENIED = { ...INFO, offsite:{ allowed:false, max_days:1 } };
+// Hạn mức tháng của loại Công tác ngoài (HR Policy → Hạn mức ngày khai bù / tháng).
+const QUOTA = { month:'12/2026', request_type:'Off-site Work', request_type_label:'Công tác ngoài', unit:'day',
+  counts_backdated_only:false, limit:8, used:2, remaining:6, source:'Company' };
 
 const OFF = 'Off-site Work';
 const step = (kind, stage, by_name, at) => ({ kind, stage, by: null, by_name, at });
 // Phiếu Công tác ngoài của Nguyễn Văn A (giờ đang đóng băng: 07/12/2026 07:30)
-const P_PENDING = { name:'HR-ARQ-26-12-00041', from_date:'2026-12-08', to_date:'2026-12-09', reason:OFF,
+const P_PENDING = { name:'HR-ARQ-26-12-00041', from_date:'2026-12-08', to_date:'2026-12-08', reason:OFF,
   explanation:'Lắp đặt hệ thống lọc tổng cho khách ở Long An, đi thẳng từ nhà', work_location_label:'', half_day:0,
   status:'Pending', trail:[] };
 const P_HR = { name:'HR-ARQ-26-12-00038', from_date:'2026-12-07', to_date:'2026-12-07', reason:OFF,
@@ -52,6 +59,8 @@ const screens = [
       ? [ { ...P_PENDING, status:'Cancelled', withdrawn:1, trail:[ step('withdraw', null, 'Nguyễn Văn A', '2026-12-07 07:31:00') ] }, P_HR ]
       : [P_PENDING, P_HR],
     openItem:'08/12/2026', withdraw:'ok' },
+  // 7) Nhân viên chưa được tạo phiếu: tab không có nút Tạo phiếu, chỉ có lời nhắn liên hệ HR
+  { name:'07-not-allowed', tab:'offsite', info:INFO_DENIED, reqs:() => [P_DONE] },
 ];
 
 (async () => {
@@ -59,7 +68,8 @@ const screens = [
   for (const s of screens) {
     const st = { withdrawn:false };
     const mocks = () => ({
-      'attendance.get_attendance_info': INFO,
+      'attendance.get_attendance_info': s.info || INFO,
+      'attendance_request.get_attendance_request_quota': QUOTA,
       'attendance.get_attendance_records': { attendance: [] },
       'attendance.get_checkins': { checkins: [] },
       'attendance_request.get_my_attendance_requests': { requests: s.reqs(st), truncated:false },

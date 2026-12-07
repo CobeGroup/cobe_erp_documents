@@ -95,7 +95,8 @@ Chờ HR duyệt ──────────────từ chối──► 
 > ⏳ **Trưởng bộ phận duyệt xong, đơn vẫn CHƯA có hiệu lực.** Chưa có công; với đơn **WFH** thì
 > nhân viên **chưa chấm công WFH được**; với phiếu **Công tác ngoài** thì các lần chấm công ở ngoài
 > **chưa được tính**. Trong lúc chờ, đơn Chấm công bù / WFH vẫn **tính vào hạn mức số ngày khai
-> bù/tháng** (phiếu Công tác ngoài không có hạn mức). Nhân viên **tự thu hồi** được ở cả hai bước.
+> bù/tháng** (phiếu Công tác ngoài đếm vào sổ hạn mức riêng của nó). Nhân viên **tự thu hồi** được ở cả
+> hai bước.
 
 ---
 

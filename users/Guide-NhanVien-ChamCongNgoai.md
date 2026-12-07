@@ -67,7 +67,8 @@ nav_order: 2
 | **Hôm nay có phiếu Công tác ngoài** (hoặc đơn Chấm công bù / WFH cho hôm nay) — kể cả **đang chờ duyệt** | **Ngoài văn phòng** được | **Ngoài văn phòng** được |
 
 Đứng ngoài văn phòng mà không thuộc hai nhóm dưới, ứng dụng báo **"Ngoài vùng văn phòng (cách … m)"**,
-không ghi nhận, và mời bạn tạo phiếu Công tác ngoài:
+không ghi nhận, và mời bạn tạo phiếu Công tác ngoài (chỉ khi bạn được tạo phiếu — xem
+[Ai được tạo phiếu](#ai-duoc-tao-phieu)):
 
 <img src="images/guide/nhanvien/06-checkin-error.png" width="240" alt="Lỗi: ngoài vùng văn phòng">
 
@@ -81,6 +82,20 @@ không ghi nhận, và mời bạn tạo phiếu Công tác ngoài:
 
 Dùng khi **hôm nay hoặc ngày tới** bạn làm việc ở ngoài văn phòng: đi tỉnh, gặp khách cả ngày, đi
 thẳng tới công trình. Phiếu là **giấy phép chấm công ở ngoài** — **không phải giấy xin công**.
+
+### Ai được tạo phiếu
+{: #ai-duoc-tao-phieu }
+
+HR quyết định ai được tự tạo phiếu Công tác ngoài, theo **bộ phận** hoặc **đích danh từng người**. Công
+ty chưa giới hạn thì mọi nhân viên đều tạo được.
+
+Nếu bạn **chưa được tạo phiếu**, tab **C.tác ngoài** không có nút **Tạo phiếu** mà hiện lời nhắn sau;
+dòng mời tạo phiếu ở tab **Chấm công** cũng ẩn đi. Các phiếu cũ của bạn vẫn xem được như thường:
+
+<img src="images/guide/offsite/07-not-allowed.png" width="240" alt="Tab C.tác ngoài — lời nhắn Bạn chưa được tạo phiếu Công tác ngoài, không có nút Tạo phiếu">
+
+Công việc của bạn cần chấm công ở ngoài văn phòng thì **báo HR** để được thêm vào danh sách, hoặc nhờ
+**HR lập phiếu thay** cho chuyến đi đó.
 
 ### Tạo phiếu
 {: #tao-phieu-cong-tac-ngoai }
@@ -97,12 +112,18 @@ thẳng tới công trình. Phiếu là **giấy phép chấm công ở ngoài**
 
 **Bước 2 —** Điền form:
 
-<img src="images/guide/offsite/03-form.png" width="240" alt="Form Phiếu Công tác ngoài — khung cảnh báo, khoảng ngày, lý do">
+<img src="images/guide/offsite/03-form.png" width="240" alt="Form Phiếu Công tác ngoài — hạn mức tháng, khung cảnh báo, ô Ngày, lý do">
 
-- **Khoảng ngày:** từ **hôm nay trở đi** (chọn được nhiều ngày liên tục nếu chuyến đi kéo dài). Ngày đã
-  qua không chọn được — ngày đã qua mà quên chấm công thì dùng **đơn Chấm công bù**.
+- **Ngày:** từ **hôm nay trở đi**. Ngày đã qua không chọn được — ngày đã qua mà quên chấm công thì dùng
+  **đơn Chấm công bù**.
+- **Mỗi phiếu một ngày.** Chuyến đi kéo dài nhiều ngày thì **tạo mỗi ngày một phiếu**. Một số công ty cho
+  phiếu dài hơn (do HR cấu hình): khi đó ô **Ngày** đổi thành ô **Khoảng ngày**, và dòng chữ nhỏ dưới ô
+  ghi số ngày tối đa của một phiếu.
 - **Lý do:** ghi rõ đi đâu, làm gì — vd *"Lắp đặt hệ thống lọc cho khách ở Long An, đi thẳng từ nhà"*.
-- Phiếu này **không có ô Nửa ngày** và **không tính vào hạn mức tháng**.
+- Phiếu này **không có ô Nửa ngày**.
+- **Hạn mức tháng:** nếu công ty đặt hạn mức cho Công tác ngoài, khung xanh trên cùng cho biết tháng này
+  bạn đã xin bao nhiêu ngày (tính cả phiếu đang chờ duyệt) và còn bao nhiêu. Hết hạn mức thì nút **Gửi đề
+  xuất** bị khoá → liên hệ **HR**. Công ty chưa đặt hạn mức thì không có khung này.
 
 **Bước 3 —** Bấm **Gửi đề xuất**. Ứng dụng báo *"Đã gửi phiếu. Bạn chấm công ở ngoài được ngay; công chỉ
 được tính khi phiếu được duyệt."* Phiếu hiện ở tab **C.tác ngoài → Chờ duyệt**:

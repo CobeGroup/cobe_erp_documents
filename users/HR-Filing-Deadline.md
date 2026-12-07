@@ -167,6 +167,7 @@ Không thuộc bảng hạn nộp nhưng cùng áp lúc tạo phiếu:
 | `HR Overtime Request` | Giờ khai tối đa **12h/ngày**, và bị cắt theo trần ([mục 5](#5-trần-giờ-ot--hệ-số-nửa-buổi-theo-ngày-hiệu-lực)) | Giờ công nhận cuối cùng = min(giờ thực tế, giờ khai, trần) |
 | `Leave Application` loại Nghỉ bù | Phải chọn **ngày làm thêm để bù** có phiếu OT đã duyệt quy đổi *Nghỉ bù*, mỗi ngày làm thêm chỉ đổi **1** ngày nghỉ | Xem [Hành trình Nghỉ bù](Hanh-Trinh-Nghi-Bu.html) |
 | `Attendance Request` | Một đơn phủ tối đa **31 ngày** | Chống đơn quét cả quý |
+| `Attendance Request` loại `Off-site Work` | Một phiếu phủ tối đa **N ngày**, mặc định **1**, cấu hình ở `HR Policy` → section *Phiếu Công tác ngoài*; chỉ **nhân viên / bộ phận có tên** trong bảng *Ai được tạo phiếu* mới tự tạo được (bảng trống = mọi người) | Mỗi chuyến đi một phiếu. Xem [HR Policy § Phiếu Công tác ngoài](HR-Policy.html#phieu-cong-tac-ngoai) |
 | `Attendance Request` | Tối đa **10 đơn nháp** chờ duyệt mỗi nhân viên | Chống spam |
 | `Attendance Request` | Chặn đơn **thừa** — mọi ngày trong đơn đã có chấm công đúng trạng thái | Đơn không thêm được gì thì không cho tạo |
 | `Attendance Request` | Tối đa **N ngày khai bù mỗi tháng**, riêng từng loại đơn, theo bản gán cho nhân viên hoặc công ty | Xem [mục 7](#7-hạn-mức-số-ngày-khai-bù-mỗi-tháng) |
@@ -187,7 +188,7 @@ bước Submit.
 | Ô trong dòng | Ý nghĩa |
 |---|---|
 | **Hiệu lực từ ngày** | Áp cho các **ngày** từ ngày này trở đi. Bắt buộc |
-| **Loại đơn** | `On Duty` (*Chấm công bù*) hoặc `Work From Home`. **Mỗi loại một dòng riêng**; loại chưa có dòng nào = loại đó không giới hạn. `Off-site Work` (*Công tác ngoài*) không có hạn mức |
+| **Loại đơn** | `On Duty` (*Chấm công bù*), `Work From Home` hoặc `Off-site Work` (*Công tác ngoài*, từ 05/12/2026). **Mỗi loại một dòng riêng**; loại chưa có dòng nào = loại đó không giới hạn |
 | **Bộ phận** | Để trống = mọi bộ phận |
 | **Nhân viên** | Để trống = mọi nhân viên. Điền để đặt ngoại lệ đích danh |
 | **Số ngày tối đa mỗi tháng** | Số **ngày** khai bù trong một tháng dương lịch. **0 = không giới hạn** |

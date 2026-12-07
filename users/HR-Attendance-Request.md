@@ -84,8 +84,21 @@ hôm nay → chặn *"Sai loại phiếu"*; `Off-site Work` mà `from_date` trư
 người khác (`utils/hr_exemption.exempt_for` — dùng khi phiếu gốc bị từ chối / huỷ nhầm sau khi nhân viên
 đã chấm công theo nó). `api.attendance_request.create_attendance_request` tự đổi `On Duty` có `from_date`
 sau hôm nay thành `Off-site Work` — bundle PWA cũ (cache cứng) chỉ biết một loại và gửi `On Duty` cho cả
-phiếu nộp trước. Phiếu `Off-site Work`: `half_day` luôn 0, **không** tính hạn mức tháng
-(`COUNTED_REASONS` = On Duty, WFH), không chịu hạn nộp (không lùi ngày được).
+phiếu nộp trước. Phiếu `Off-site Work`: `half_day` luôn 0, không chịu hạn nộp (không lùi ngày được);
+từ 05/12/2026 có **hạn mức tháng riêng** (`COUNTED_REASONS` gồm cả ba loại; chưa khai dòng nào = không
+giới hạn).
+
+**Cấu hình riêng của `Off-site Work`** (`onduty_hooks._validate_offsite_policy` → `utils/offsite_policy`,
+từ 05/12/2026), đọc từ `HR Policy` của công ty nhân viên, section *Phiếu Công tác ngoài*:
+
+- `offsite_max_days` — số ngày tối đa mỗi phiếu, mặc định **1**, trần cứng 31. Áp cho **mọi** người
+  lập, kể cả HR lập thay.
+- `offsite_permits` (`HR Policy Offsite Permit`) — bộ phận / nhân viên được tự tạo phiếu. Bảng trống =
+  mọi nhân viên. HR lập thay (`exempt_for`) không bị bảng này chặn.
+
+Cùng điều kiện chạy với luật ngày: chỉ khi tạo mới hoặc đổi `from_date` / `to_date` / `reason` /
+`employee`. Siết cấu hình sau khi phiếu đã nộp thì phiếu đó vẫn duyệt được. Chi tiết:
+[HR Policy § Phiếu Công tác ngoài](HR-Policy.html#phieu-cong-tac-ngoai).
 
 **Trùng ngày** (`CobeAttendanceRequest.validate_request_overlap`): `Off-site Work` chỉ trùng với
 `Off-site Work`; `On Duty` / `Work From Home` chỉ trùng với nhau. Hai nhóm chồng ngày được — đi công tác có
@@ -131,7 +144,8 @@ Khi NV tạo qua PWA (`api.attendance_request.create_attendance_request`), `reas
 > `get_my_attendance_requests` trả về mọi reason (kèm `custom_work_location_label`). Flow check-in
 > GPS của ngày WFH: xem [Làm việc từ xa (WFH)](HR-WFH-Approval.html).
 
-Ràng buộc khi tạo đơn: một đơn phủ tối đa **31 ngày**, mỗi NV tối đa **10 đơn nháp** chờ
+Ràng buộc khi tạo đơn: một đơn phủ tối đa **31 ngày** (phiếu `Off-site Work` theo
+`offsite_max_days`, mặc định 1), mỗi NV tối đa **10 đơn nháp** chờ
 duyệt, đơn **thừa** (mọi ngày đã có Attendance đúng trạng thái) bị chặn từ lúc tạo, và từ
 **14/09/2026** có thêm **hạn mức số NGÀY khai bù mỗi tháng**, tính riêng cho **từng loại đơn**
 (kể cả WFH, từ 19/09/2026), khai trong `HR Policy` → tab *Hạn mức khai bù* theo **nhân viên /

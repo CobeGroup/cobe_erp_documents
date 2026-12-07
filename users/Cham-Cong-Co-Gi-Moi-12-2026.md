@@ -8,7 +8,7 @@ nav_order: 5.4
 # Chấm công — có gì mới (đợt 12/2026)
 {: .no_toc }
 
-Phiếu đi công tác tách khỏi đơn chấm công bù: phiếu Công tác ngoài chỉ cho phép chấm công ở ngoài văn phòng, công tính theo giờ chấm thật; phiếu này có tab riêng trên ứng dụng; nhân viên tự thu hồi được phiếu / đơn chưa duyệt xong
+Phiếu đi công tác tách khỏi đơn chấm công bù: phiếu Công tác ngoài chỉ cho phép chấm công ở ngoài văn phòng, công tính theo giờ chấm thật; phiếu này có tab riêng trên ứng dụng; nhân viên tự thu hồi được phiếu / đơn chưa duyệt xong; HR cấu hình được ai tạo phiếu Công tác ngoài, mỗi phiếu mấy ngày và hạn mức tháng
 {: .fs-3 .text-grey-dk-000 }
 
 <details open markdown="block">
@@ -27,6 +27,7 @@ Phiếu đi công tác tách khỏi đơn chấm công bù: phiếu Công tác n
 | ① | Có loại phiếu mới **Công tác ngoài** (`Off-site Work`): chỉ **cho phép chấm công ở ngoài văn phòng** cho hôm nay / ngày tới, **không tự cấp công** — công tính theo giờ chấm vào / ra thật. **Chấm công bù** (`On Duty`) chỉ còn dành cho hôm nay / ngày đã qua bị quên chấm công | Nhân viên đi công tác, KTV hiện trường, người duyệt | Mục ① · [Phiếu Công tác ngoài & Đơn Chấm công bù](Guide-NhanVien-ChamCongNgoai.html) |
 | ② | Phiếu Công tác ngoài nằm ở **tab riêng "C.tác ngoài"** trên màn Chấm công; tab **Đơn bù** chỉ còn Chấm công bù và WFH | Mọi nhân viên | Mục ② |
 | ③ | Nhân viên **tự thu hồi** phiếu Công tác ngoài, đơn Chấm công bù, đơn WFH khi **chưa duyệt xong** — như đơn nghỉ phép và đơn làm thêm | Mọi nhân viên, người duyệt | Mục ③ · [Thu hồi](Guide-NhanVien-ChamCongNgoai.html#thu-hoi) |
+| ④ | Phiếu Công tác ngoài **mỗi phiếu 1 ngày** (mặc định). HR cấu hình trong `HR Policy`: **số ngày tối đa mỗi phiếu**, **ai được tạo phiếu** (theo bộ phận hoặc đích danh) và **hạn mức tháng** | Nhân viên đi công tác, KTV, HR | Mục ④ · [HR Policy § Phiếu Công tác ngoài](HR-Policy.html#phieu-cong-tac-ngoai) |
 
 ---
 
@@ -44,7 +45,10 @@ Nay mỗi việc một loại:
 | Dùng khi | Hôm nay / ngày tới làm việc ngoài văn phòng | Hôm nay / ngày đã qua quên chấm công |
 | Duyệt xong thì | Lần chấm công ở ngoài **được tính**; công theo **giờ vào / ra thật** | Ngày đó **Có mặt**, đủ giờ ca |
 | Thiếu lần chấm vào hoặc ra | **0 giờ → Vắng** theo luật của ca — gửi thêm Chấm công bù | Không cần lần chấm nào |
-| Hạn mức tháng / hạn nộp | Không | Có |
+| Số ngày mỗi phiếu | **1 ngày** (HR nâng được, tối đa 31) | Tối đa 31 ngày |
+| Hạn mức tháng | Sổ riêng, chỉ khi HR đặt | Có |
+| Hạn nộp | Không — chỉ tạo được cho hôm nay / ngày tới | Có |
+| Ai được tạo | Mọi nhân viên, hoặc chỉ những người / bộ phận HR cho phép | Mọi nhân viên |
 | Nửa ngày | Không | Có |
 
 Hai chứng từ **chồng ngày được**: đi công tác có phiếu, tối quên chấm công ra thì gửi đơn Chấm công bù cho
@@ -97,10 +101,39 @@ Nay mở phiếu đang chờ → **Thu hồi**:
 
 ---
 
+## ④ Cấu hình phiếu Công tác ngoài trong HR Policy
+
+Ban đầu một phiếu Công tác ngoài phủ được tới 31 ngày và ai cũng tạo được: một phiếu mở quyền chấm công ở
+ngoài cho cả tháng, người duyệt ký một lần là xong. Nay HR cấu hình trong **Chính sách chấm công**
+(`HR Policy`) của từng công ty:
+
+| Cấu hình | Ở đâu | Mặc định |
+|---|---|---|
+| **Số ngày tối đa mỗi phiếu** | Section *Phiếu Công tác ngoài* | **1 ngày** — đi nhiều ngày thì mỗi ngày một phiếu |
+| **Ai được tạo phiếu** — mỗi dòng một bộ phận hoặc một nhân viên | Section *Phiếu Công tác ngoài* | Bảng trống = **mọi nhân viên** |
+| **Hạn mức tháng** — loại `Off-site Work` | Tab *Hạn mức khai bù* | Chưa khai dòng nào = không giới hạn |
+
+Nhân viên thấy:
+
+- Form chỉ còn ô chọn **một ngày** (khi cấu hình là 1 ngày), kèm dòng nhắc *"Mỗi phiếu 1 ngày…"*.
+- Có hạn mức tháng thì form cho biết đã xin bao nhiêu ngày, còn bao nhiêu.
+- Người chưa được tạo phiếu: tab **C.tác ngoài** không có nút **Tạo phiếu** mà có lời nhắn liên hệ HR —
+  xem [Ai được tạo phiếu](Guide-NhanVien-ChamCongNgoai.html#ai-duoc-tao-phieu).
+
+**HR lập thay** nhân viên thì không bị bảng *Ai được tạo phiếu* và hạn mức chặn, nhưng vẫn theo số ngày
+tối đa. Phiếu đã nộp trước khi HR siết cấu hình vẫn duyệt được như thường.
+
+---
+
 ## Ghi chú triển khai (HR / kỹ thuật)
 
-- Deploy đợt này **phải chạy migrate**: thêm option `Off-site Work` cho ô `reason` (Property Setter) và
-  option `Withdrawn` cho ô *Bước duyệt* (`custom_approval_state`).
+- Deploy đợt này **phải chạy migrate**: thêm option `Off-site Work` cho ô `reason` (Property Setter),
+  option `Withdrawn` cho ô *Bước duyệt* (`custom_approval_state`), và các ô mới của `HR Policy`
+  (section *Phiếu Công tác ngoài*, bảng `HR Policy Offsite Permit`, loại `Off-site Work` trong bảng hạn
+  mức).
+- Ngay sau deploy, mọi công ty nhận **1 ngày mỗi phiếu**. Lưu `HR Policy` sẽ hiện nhắc *"Chưa có dòng hạn
+  mức nào cho loại: Công tác ngoài"* cho tới khi khai một dòng loại này — khai **0** nếu muốn không giới
+  hạn.
 - Bản ứng dụng mới tự tải khi nhân viên mở lại; máy còn bản cũ vẫn gửi phiếu được (xem mục ①).
 - Chi tiết kỹ thuật: [Attendance Request](HR-Attendance-Request.html) ·
   [API Contract](../tech/HR-Attendance-API.html) — mục 3.5.

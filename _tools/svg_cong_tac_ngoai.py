@@ -74,7 +74,7 @@ s = head(W, H, "Chọn phiếu nào: Công tác ngoài hay Chấm công bù",
 s += f'  <text x="15" y="30" class="lab" fill="{PAL["purple"][2]}">LÀM VIỆC Ở NGOÀI VĂN PHÒNG</text>\n'
 y1 = 42
 s += box(XS[0], y1, BW, BH, "purple", [("t1", "Hôm nay hoặc ngày tới"), ("t2", "làm việc ngoài văn phòng"), ("t3", "đi tỉnh · gặp khách · hiện trường")], G + "#cong-tac-ngoai")
-s += box(XS[1], y1, BW, BH, "purple", [("t1", "Tạo phiếu Công tác ngoài"), ("t2", "tab C.tác ngoài"), ("t3", "Off-site Work · không hạn mức")], G + "#tao-phieu-cong-tac-ngoai")
+s += box(XS[1], y1, BW, BH, "purple", [("t1", "Tạo phiếu Công tác ngoài"), ("t2", "tab C.tác ngoài"), ("t3", "Off-site Work · mỗi phiếu 1 ngày")], G + "#tao-phieu-cong-tac-ngoai")
 s += box(XS[2], y1, BW, BH, "purple", [("t1", "Chấm công vào và ra"), ("t2", "tại nơi làm việc"), ("t3", "được ngay, kể cả khi chờ duyệt")], G + "#cong-tinh-the-nao")
 s += box(XS[3], y1, BW, BH, "green", [("t1", "Công theo giờ quẹt thật"), ("t2", "khi phiếu được duyệt"), ("t3", "thiếu một đầu = 0 giờ = vắng")], G + "#cong-tinh-the-nao")
 for i in range(3):

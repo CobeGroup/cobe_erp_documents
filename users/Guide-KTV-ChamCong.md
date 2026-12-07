@@ -114,8 +114,9 @@ Có **3 lối vào** cùng mở 1 form:
 
    <img src="images/guide/offsite/03-form.png" width="240" alt="Form Phiếu Công tác ngoài">
 
-- **Khoảng ngày:** ngày đi hiện trường (chọn được nhiều ngày liên tục nếu job kéo dài). Chỉ chọn được
-  **hôm nay trở đi**.
+- **Ngày:** ngày đi hiện trường. Chỉ chọn được **hôm nay trở đi**. **Mỗi phiếu một ngày** — job kéo dài
+  nhiều ngày thì tạo mỗi ngày một phiếu (trừ khi công ty cấu hình cho phiếu dài hơn: khi đó form có ô
+  **Khoảng ngày** và ghi số ngày tối đa).
 - **Lý do:** ghi rõ job — vd *"Bảo dưỡng máy nén khách ABC, Long An — đi thẳng từ nhà"*.
 
 Bấm **Gửi đề xuất**. Phiếu hiện ở tab **C.tác ngoài → Chờ duyệt**.
@@ -207,7 +208,8 @@ my-workspace, bấm **Duyệt** hoặc **Từ chối**. Phiếu chỉ có hiệu
 | Đã chấm ngoài VP cả ngày nhưng phiếu **bị từ chối** | Các lần chấm đó không được tính. Gửi lại phiếu mới kèm bằng chứng (lịch hẹn, ảnh nghiệm thu) hoặc nhờ HR chỉnh tay |
 | App báo **"No registered device found"** / lỗi thiết bị | Điện thoại chưa đăng ký hoặc bị đổi máy — đăng ký lại thiết bị, HR duyệt (xem [Cài app & Chấm công](Guide-NhanVien-ChamCong.html)) |
 | Bảng công gắn cảnh báo **"Không có ca"** | Hôm đó không có lịch hẹn dịch vụ trên hệ thống — báo điều phối tạo lịch hẹn, hoặc giải trình với HR |
-| Job kéo dài **nhiều ngày** ở tỉnh | Tạo **1 phiếu Công tác ngoài** chọn khoảng ngày từ–đến là đủ; mỗi ngày vẫn chấm vào và ra |
+| Job kéo dài **nhiều ngày** ở tỉnh | Tạo **mỗi ngày một phiếu Công tác ngoài** (công ty cho phiếu dài hơn thì form có ô **Khoảng ngày**); mỗi ngày vẫn chấm vào và ra |
+| Tab **C.tác ngoài** không có nút **Tạo phiếu**, báo *"Bạn chưa được tạo phiếu Công tác ngoài"* | HR chưa đưa bạn (hoặc bộ phận của bạn) vào danh sách được tạo phiếu — báo HR thêm vào, hoặc nhờ HR lập phiếu thay. Xem [Ai được tạo phiếu](Guide-NhanVien-ChamCongNgoai.html#ai-duoc-tao-phieu) |
 | Phiếu duyệt rồi mà ngày đó **vắng** | Ngày đó thiếu lần chấm vào hoặc ra (hoặc không chấm lần nào) — gửi **đơn Chấm công bù** cho ngày đó |
 | Đơn Chấm công bù duyệt rồi mà Bảng công chưa thấy dòng **Có mặt** | Kéo làm mới danh sách; nếu vẫn thiếu sau vài phút → báo HR |
 | Hôm nay **quên chấm công** (hết pin, mất sóng…) | Còn chấm được thì chấm ngay. Không chấm được thì gửi **đơn Chấm công bù** cho hôm nay (hoặc từ hôm sau) — duyệt là có công, tính vào hạn mức tháng — xem [Quên chấm công hôm nay](Guide-NhanVien-ChamCongNgoai.html#quen-cham-cong-hom-nay) |

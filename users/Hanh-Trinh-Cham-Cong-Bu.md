@@ -46,7 +46,9 @@ nav_order: 2.5
 | Tạo ở đâu | Tab **C.tác ngoài** · dòng *"Tạo phiếu Công tác ngoài"* ở tab Chấm công · hộp thoại *Ngoài vùng văn phòng* | Tab **Đơn bù** hoặc **Bảng công** → nút **Đề xuất** |
 | Tác dụng | **Mở quyền chấm công ngoài văn phòng** cho những ngày đó | **Cấp công** cho ngày đó |
 | Duyệt xong thì | Lần chấm công ở ngoài **được tính**; công theo **giờ chấm thật** | Ngày đó **Có mặt**, đủ giờ ca |
-| Hạn mức tháng / hạn nộp | Không | Có |
+| Số ngày mỗi phiếu | **1 ngày** (mặc định, HR chỉnh được) | Tối đa 31 ngày |
+| Hạn mức tháng | Sổ riêng, chỉ khi HR đặt | Có |
+| Hạn nộp | Không | Có |
 | Thu hồi khi chưa duyệt xong | Được | Được |
 
 ---
@@ -57,7 +59,7 @@ nav_order: 2.5
 Chiều **07/12**, anh A mở ứng dụng → màn **Chấm công** → tab **C.tác ngoài** → nút **Tạo phiếu**. Chọn
 ngày **08/12**, ghi lý do *"Lắp đặt hệ thống lọc cho khách ở Long An, đi thẳng từ nhà"* → **Gửi đề xuất**.
 
-<img src="images/guide/offsite/03-form.png" width="260" alt="Form Phiếu Công tác ngoài — khung cảnh báo, khoảng ngày, lý do">
+<img src="images/guide/offsite/03-form.png" width="260" alt="Form Phiếu Công tác ngoài — hạn mức tháng, khung cảnh báo, ô Ngày, lý do">
 
 Khung vàng trên form nhắc đúng điều quan trọng nhất: **phiếu này không phải đơn xin công** — ngày đi công
 tác anh A vẫn phải **chấm công vào và ra** như ngày thường.
@@ -118,8 +120,8 @@ hiện trên Bảng công với nhãn **Đề xuất Chấm công bù · Chờ d
 <img src="images/guide/dexuat/03-pending.png" width="260" alt="Đơn Chấm công bù — trạng thái Chờ duyệt">
 
 > 📏 Đơn Chấm công bù tính vào **hạn mức số ngày mỗi tháng** (đơn đang chờ cũng tính) và có **hạn nộp**
-> cho ngày đã qua — xem [Hạn mức ngày khai bù](Desk-HR-HanMucChamCongBu.html). Phiếu Công tác ngoài thì
-> không.
+> cho ngày đã qua — xem [Hạn mức ngày khai bù](Desk-HR-HanMucChamCongBu.html). Phiếu Công tác ngoài không
+> có hạn nộp, và đếm hạn mức vào **sổ riêng** — không tiêu suất Chấm công bù.
 
 ---
 

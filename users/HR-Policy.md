@@ -31,6 +31,7 @@ nav_order: 4
    - [3.6. Trần OT theo ngày hiệu lực](#36-trần-ot-theo-ngày-hiệu-lực)
    - [3.7. Hạn khai theo ngày hiệu lực](#37-hạn-khai-theo-ngày-hiệu-lực)
    - [3.8. Người duyệt cuối (cấp HR)](#38-người-duyệt-cuối-cấp-hr)
+   - [3.9. Phiếu Công tác ngoài](#phieu-cong-tac-ngoai)
 4. [Tab Hạn mức khai bù](#4-tab-hạn-mức-khai-bù)
    - [4.1. Ứng trước Nghỉ bù](#ung-truoc-nghi-bu)
 5. [Cấp phép năm (Earned Leave)](#5-cấp-phép-năm-earned-leave)
@@ -54,7 +55,7 @@ List view hiển thị: `name` (vd `HRP-Cobegroup`), `company`, `enable_wfh_mode
 
 | Tab | Section |
 |---|---|
-| **Attendance** | Feature Flags + Defaults + Lunch Break + Overtime Notification + Người duyệt cuối + Giới hạn giờ check-in + Check-in Whitelist + Trần OT + Hạn khai |
+| **Attendance** | Feature Flags + Defaults + Lunch Break + Overtime Notification + Người duyệt cuối + Giới hạn giờ check-in + Check-in Whitelist + Phiếu Công tác ngoài + Trần OT + Hạn khai |
 | **Hạn mức khai bù** | Bảng `HR Policy Attendance Quota` — số ngày khai bù tối đa mỗi tháng, theo loại đơn và theo phạm vi nhân viên / bộ phận / cả công ty. Section **Ứng trước Nghỉ bù**: bảng `HR Policy Comp Leave Advance` (mục 4.1) |
 
 ---
@@ -260,6 +261,44 @@ này khỏi danh sách của mọi HR Manager, còn người được khai thì 
 > duy nhất: hộp duyệt dựng MỘT câu truy vấn cho cả ba công ty và công tắc quyết định hình dạng cả
 > mệnh đề WHERE, nên mỗi công ty một chế độ sẽ buộc phải chép luật phân quyền sang Python.
 
+### 3.9. Phiếu Công tác ngoài {#phieu-cong-tac-ngoai}
+
+Section **Phiếu Công tác ngoài**, nằm ngay dưới bảng Check-in Whitelist. Hai ô cấu hình cho phiếu
+`Attendance Request` loại `Off-site Work` (thêm 05/12/2026). Đọc bằng `utils/offsite_policy`.
+
+| Ô | Kiểu | Ý nghĩa |
+|---|---|---|
+| `offsite_max_days` | Int, mặc định **1** | **Số ngày tối đa mỗi phiếu**, từ 1 đến 31. Chỉ áp cho Công tác ngoài; Chấm công bù / WFH vẫn theo trần chung 31 ngày |
+| `offsite_permits` | Table → `HR Policy Offsite Permit` | **Ai được tạo phiếu.** Mỗi dòng **một** `department` **hoặc** **một** `employee`. **Bảng trống = mọi nhân viên** |
+
+**Số ngày tối đa.** Mặc định 1: mỗi chuyến đi một phiếu, người duyệt thấy từng ngày thay vì ký một
+lần cho cả tháng. Áp cho mọi người lập phiếu, **kể cả HR lập thay**. Trên PWA, khi giá trị là 1, ô
+chọn khoảng ngày đổi thành ô chọn **một ngày**; lớn hơn 1 thì ô khoảng ngày chặn sẵn khoảng dài quá
+mức.
+
+**Ai được tạo phiếu.** Có dòng thì chỉ nhân viên **thuộc đúng bộ phận** có tên (không xét bộ phận
+cha) hoặc **có tên đích danh** mới tự tạo được. Người khác thấy tab **C.tác ngoài** không có nút
+**Tạo phiếu**, kèm lời nhắn liên hệ HR; lối tạo phiếu ở tab Chấm công và ở hộp thoại "Ngoài vùng văn
+phòng" cũng ẩn. Server chặn lại lúc lưu, nên app cũ chưa cập nhật cũng không lọt. **HR lập thay**
+(`utils/hr_exemption.exempt_for`) không bị bảng này chặn.
+
+`validate` chặn: số ngày ngoài khoảng 1–31; một dòng khai cả hai ô hoặc bỏ trống cả hai; bộ phận là
+**nhóm** (`is_group`); bộ phận / nhân viên của công ty khác; dòng trùng. Bảng nằm trong chốt
+"HR không tự khai luật cho chính mình": người sửa HR Policy không thêm được **tên mình** vào bảng.
+
+Luật **chỉ kiểm khi tạo phiếu** hoặc khi đổi ngày / loại / nhân viên của phiếu. Siết cấu hình sau
+khi nhân viên đã nộp thì phiếu đó **vẫn duyệt được** như thường — giống hạn mức và hạn nộp.
+
+> ⚠️ **Xoá hết dòng = mở cho mọi người.** Bảng trống nghĩa là không giới hạn, nên xoá dòng cuối
+> cùng không có tác dụng "khoá lại" mà ngược lại.
+
+> Không có **hạn nộp** cho phiếu này: phiếu chỉ tạo được cho hôm nay hoặc ngày tới, bản thân luật đó
+> đã là hạn. **Hạn mức tháng** khai ở [tab Hạn mức khai bù](#4-tab-hạn-mức-khai-bù), loại
+> `Off-site Work`.
+
+> Code lên trước `bench migrate` (chưa có cột / bảng) thì đọc theo mặc định: 1 ngày mỗi phiếu, mọi
+> nhân viên được tạo.
+
 ---
 
 ## 4. Tab Hạn mức khai bù
@@ -271,7 +310,7 @@ dương lịch**, không phải số đơn.
 | Ô | Kiểu | Ý nghĩa |
 |---|---|---|
 | `effective_from` | Date, bắt buộc | Dòng áp cho các ngày từ đây trở đi. Dòng mới thay dòng cũ |
-| `request_type` | Select, bắt buộc | `On Duty` / `Work From Home`. Mỗi loại một sổ đếm riêng |
+| `request_type` | Select, bắt buộc | `On Duty` / `Work From Home` / `Off-site Work` (từ 05/12/2026). Mỗi loại một sổ đếm riêng |
 | `department` | Link Department | Trống = mọi bộ phận |
 | `employee` | Link Employee | Trống = mọi nhân viên |
 | `max_days_per_month` | Int | **0 = không giới hạn** |

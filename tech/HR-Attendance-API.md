@@ -179,11 +179,22 @@ Response:
     "enable_wfh_mode": false,
     "enable_webrtc_check": false,
     "enable_wifi_bssid_check": false
+  },
+  "offsite": {
+    "allowed": true,
+    "max_days": 1
   }
 }
 ```
 
 PWA dùng `feature_flags` để biết khi nào cần thu thập `wifi_bssid` / `webrtc_local_ip`.
+
+`offsite` (từ 05/12/2026, `utils/offsite_policy.offsite_status`) — cấu hình phiếu Công tác ngoài của
+công ty nhân viên (`HR Policy` → section *Phiếu Công tác ngoài*): `allowed` = nhân viên được tự tạo phiếu
+(bảng `offsite_permits` trống hoặc có tên / bộ phận của họ); `max_days` = số ngày tối đa mỗi phiếu.
+`allowed = false` → PWA ẩn nút **Tạo phiếu** ở tab C.tác ngoài, dòng mời tạo phiếu ở tab Chấm công và lời
+mời trong hộp thoại "Ngoài vùng văn phòng". `max_days = 1` → form dùng ô chọn một ngày. Thiếu khoá (server
+cũ) → PWA coi như được tạo, không giới hạn số ngày ở client; server vẫn là chốt chặn.
 
 ### 3.2 `POST attendance.checkin`
 
@@ -278,8 +289,10 @@ thêm bằng Property Setter `Attendance Request-reason-options`, fixture → **
   **Present** (half_day → Half Day). Tính hạn mức tháng, chịu hạn nộp.
 - `reason="Off-site Work"` (**Công tác ngoài**) — chỉ **hôm nay / ngày tới** (HR lập thay người khác thì
   được lùi ngày). Chỉ mở **cổng chấm công ngoài văn phòng**; duyệt xong **không tạo Attendance**
-  (`CobeAttendanceRequest.on_submit`), công do auto attendance dựng từ log thật. Không hạn mức,
-  `half_day` luôn 0. Chồng ngày được với On Duty / WFH (chặn trùng chỉ trong cùng nhóm).
+  (`CobeAttendanceRequest.on_submit`), công do auto attendance dựng từ log thật. `half_day` luôn 0.
+  Chồng ngày được với On Duty / WFH (chặn trùng chỉ trong cùng nhóm). Từ 05/12/2026: hạn mức tháng
+  riêng (loại `Off-site Work` trong `HR Policy Attendance Quota`), số ngày tối đa mỗi phiếu
+  (`offsite_max_days`, mặc định 1) và danh sách được tạo phiếu (`offsite_permits`) — xem §3.1 `offsite`.
 - `reason="Work From Home"` (WFH) → status **WFH** + lưu `custom_work_location_label` (địa điểm).
 
 Luật ngày theo loại: `onduty_hooks._validate_reason_dates` (khi tạo mới hoặc đổi ngày / loại). Đơn
@@ -302,7 +315,9 @@ Endpoints (`api.attendance_request`):
   thái; ghi `custom_approval_state = Withdrawn` (`db_set`), chạy `release_checkins_on_reject` (thu hồi công
   dựng từ log theo phiếu + đối soát cờ skip + báo ngày bị rút), báo người đang giữ phiếu trong hộp duyệt.
   Phiếu đã submit → lỗi *"đã được duyệt xong… nhờ người duyệt hoặc HR huỷ"*.
-- `GET get_attendance_request_quota?request_type=Off-site Work` → `limit = null` (không hạn mức).
+- `GET get_attendance_request_quota?request_type=Off-site Work` → hạn mức tháng của loại Công tác ngoài,
+  cùng khuôn với hai loại kia (`limit = null` khi chưa khai dòng nào). Trước 05/12/2026 luôn trả
+  `limit = null`.
 
 **Trạng thái chết của phiếu nháp** — `attendance/request_states.py`: `Rejected` (người duyệt từ chối) và
 `Withdrawn` (nhân viên thu hồi) là `DEAD_STATES`. Mọi truy vấn "phiếu nháp còn sống không" dùng
