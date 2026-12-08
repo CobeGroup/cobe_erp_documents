@@ -193,8 +193,8 @@ PWA dùng `feature_flags` để biết khi nào cần thu thập `wifi_bssid` / 
 công ty nhân viên (`HR Policy` → section *Phiếu Công tác ngoài*): `allowed` = nhân viên được tự tạo phiếu
 (bảng `offsite_permits` trống hoặc có tên / bộ phận của họ); `max_days` = số ngày tối đa mỗi phiếu.
 `allowed = false` → PWA ẩn nút **Tạo phiếu** ở tab C.tác ngoài, dòng mời tạo phiếu ở tab Chấm công và lời
-mời trong hộp thoại "Ngoài vùng văn phòng". `max_days = 1` → form dùng ô chọn một ngày. Thiếu khoá (server
-cũ) → PWA coi như được tạo, không giới hạn số ngày ở client; server vẫn là chốt chặn.
+mời trong hộp thoại "Ngoài vùng văn phòng". `max_days = 1` → form dùng ô chọn một ngày. Chưa nạp `info`
+hoặc thiếu khoá (server cũ) → PWA coi như được tạo, 1 ngày mỗi phiếu; server vẫn là chốt chặn.
 
 ### 3.2 `POST attendance.checkin`
 
