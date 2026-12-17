@@ -44,6 +44,8 @@ Bấm **Save**.
 
 > 💡 Người **chỉ chấm công bằng điện thoại**: chỉ cần role **Employee**. Manager duyệt phép: thêm vai trò phù hợp **+** được set làm **Leave Approver** ở Department.
 
+> 💡 Cấp quyền **Export** cho một người nhưng không đưa số điện thoại, địa chỉ khách hàng vào tệp xuất ra: xem **[Giới hạn xuất dữ liệu](Gioi-Han-Xuat-Du-Lieu.html)**.
+
 ## 3. Bàn giao cho HR
 
 Tạo User xong → báo **HR** tạo **Employee** và chọn user này ở field **User ID** (xem **[HR → Tạo & quản lý Employee](Desk-Admin-Employee.html)**).

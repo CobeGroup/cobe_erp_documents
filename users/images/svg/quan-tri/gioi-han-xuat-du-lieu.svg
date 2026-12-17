@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" width="860" height="600" role="img" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+  <title>Hệ thống xử lý một lần bấm Export như thế nào</title>
+  <desc>Người dùng bấm Export ở Report view. Role được miễn hoặc DocType không có quy tắc thì nhận tệp đầy đủ. Quy tắc chặn hẳn thì không có tệp. Còn lại số dòng bị cắt theo mức tối đa, sau đó giá trị các cột đã khai được che nếu ô Che dữ liệu đang bật.</desc>
+  <defs>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <style>
+      text{font-size:13px;fill:#1f2937}
+      .b{font-weight:600;text-anchor:middle}.s{font-size:12px;fill:#475569;text-anchor:middle}.l{font-size:12px;fill:#475569}
+      .ln{stroke:#64748b;stroke-width:1.5}
+      .q{fill:#eff6ff;stroke:#2563eb}.a{fill:#f8fafc;stroke:#64748b}.ok{fill:#f0fdf4;stroke:#16a34a}.no{fill:#fef2f2;stroke:#dc2626}.mk{fill:#fffbeb;stroke:#d97706}
+      .node{cursor:pointer}.node:hover rect{stroke-width:2.5}
+    </style>
+  </defs>
+  <rect width="860" height="600" fill="#ffffff"/>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#cap-quyen" target="_top"><title>Cấp quyền Export</title><g class="node"><rect x="60" y="20" width="300" height="56" rx="8" class="a"/><text x="210.0" y="44" class="b">Bấm Export ở Report view</text><text x="210.0" y="62" class="s">cần có quyền Export</text></g></a>
+  <line x1="210" y1="76" x2="210" y2="114" class="ln" marker-end="url(#m)"/>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#cai-dat" target="_top"><title>Role được miễn</title><g class="node"><rect x="60" y="116" width="300" height="56" rx="8" class="q"/><text x="210.0" y="140" class="b">Người dùng có role được miễn?</text><text x="210.0" y="158" class="s">ô Role được miễn</text></g></a>
+  <line x1="360" y1="144" x2="528" y2="144" class="ln" marker-end="url(#m)"/><text x="444" y="136" class="l" text-anchor="middle">Có</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#ket-qua" target="_top"><title>Kết quả</title><g class="node"><rect x="530" y="116" width="290" height="56" rx="8" class="ok"/><text x="675.0" y="149" class="b">Tệp đầy đủ</text></g></a>
+  <line x1="210" y1="172" x2="210" y2="210" class="ln" marker-end="url(#m)"/><text x="222" y="196" class="l">Không</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#cai-dat" target="_top"><title>Quy tắc theo DocType</title><g class="node"><rect x="60" y="212" width="300" height="56" rx="8" class="q"/><text x="210.0" y="236" class="b">DocType có trong bảng quy tắc?</text><text x="210.0" y="254" class="s">bảng Quy tắc theo DocType</text></g></a>
+  <line x1="360" y1="240" x2="528" y2="240" class="ln" marker-end="url(#m)"/><text x="444" y="232" class="l" text-anchor="middle">Không</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#ket-qua" target="_top"><title>Kết quả</title><g class="node"><rect x="530" y="212" width="290" height="56" rx="8" class="ok"/><text x="675.0" y="245" class="b">Tệp đầy đủ</text></g></a>
+  <line x1="210" y1="268" x2="210" y2="306" class="ln" marker-end="url(#m)"/><text x="222" y="292" class="l">Có</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#cai-dat" target="_top"><title>Chặn hẳn</title><g class="node"><rect x="60" y="308" width="300" height="56" rx="8" class="q"/><text x="210.0" y="332" class="b">Quy tắc đang chặn hẳn?</text><text x="210.0" y="350" class="s">ô Chặn hẳn</text></g></a>
+  <line x1="360" y1="336" x2="528" y2="336" class="ln" marker-end="url(#m)"/><text x="444" y="328" class="l" text-anchor="middle">Có</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#truc-trac" target="_top"><title>Khi gặp trục trặc</title><g class="node"><rect x="530" y="308" width="290" height="56" rx="8" class="no"/><text x="675.0" y="341" class="b">Báo lỗi, không có tệp</text></g></a>
+  <line x1="210" y1="364" x2="210" y2="402" class="ln" marker-end="url(#m)"/><text x="222" y="388" class="l">Không</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#bat-tat" target="_top"><title>Bật hoặc tắt che dữ liệu</title><g class="node"><rect x="60" y="404" width="300" height="56" rx="8" class="q"/><text x="210.0" y="428" class="b">Đang bật Che dữ liệu?</text><text x="210.0" y="446" class="s">ô Che dữ liệu</text></g></a>
+  <line x1="360" y1="432" x2="528" y2="432" class="ln" marker-end="url(#m)"/><text x="444" y="424" class="l" text-anchor="middle">Không</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#ket-qua" target="_top"><title>Kết quả</title><g class="node"><rect x="530" y="404" width="290" height="56" rx="8" class="ok"/><text x="675.0" y="428" class="b">Tệp đủ giá trị</text><text x="675.0" y="446" class="s">tối đa N dòng</text></g></a>
+  <line x1="210" y1="460" x2="210" y2="498" class="ln" marker-end="url(#m)"/><text x="222" y="484" class="l">Có</text>
+  <a href="../../../Gioi-Han-Xuat-Du-Lieu.html#ket-qua" target="_top"><title>Kết quả</title><g class="node"><rect x="60" y="500" width="300" height="56" rx="8" class="mk"/><text x="210.0" y="524" class="b">Tệp đã che</text><text x="210.0" y="542" class="s">cột đã khai còn vài ký tự đầu, tối đa N dòng</text></g></a>
+</svg>
